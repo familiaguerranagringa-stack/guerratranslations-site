@@ -500,6 +500,16 @@
       .panel-user { font-weight: 700; font-size: 15px; }
       .panel-actions { margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
       .panel-body { padding: 26px 0 52px; display: grid; gap: 18px; align-items: start; }
+      .panel-cta { display: flex; align-items: center; gap: 16px 22px; flex-wrap: wrap; background: var(--navy); color: #fff; border-radius: var(--radius); padding: 22px 24px; }
+      .panel-cta-text { flex: 1; min-width: 220px; display: grid; gap: 3px; }
+      .panel-cta-text strong { font-size: 19px; line-height: 1.2; }
+      .panel-cta-text span { font-size: 14px; color: #bcd2e6; }
+      .panel-new-btn { font-size: 18px; padding: 16px 30px; min-height: 58px; border-radius: 12px; flex: none; box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+      @media (max-width: 560px) { .panel-new-btn { width: 100%; } }
+      #panelQuoteWrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      #panelQuoteWrap .pq-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+      #panelQuoteWrap .pq-head h3 { margin: 0; font-size: 18px; flex: 1; min-width: 180px; }
+      #panelQuoteWrap .summary { position: static; }
       .acct-row { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; }
       .acct-row:last-child { border-bottom: 0; }
       .acct-row span { color: var(--muted); flex: none; }
@@ -1332,12 +1342,31 @@
           </span>
           <span class="panel-user" id="panelUserName"></span>
           <span class="panel-actions">
+            <span class="lang-toggle" role="group" aria-label="Language / Idioma / Idioma">
+              <button type="button" id="panelLangEn" aria-pressed="true">EN</button>
+              <button type="button" id="panelLangPt" aria-pressed="false">PT</button>
+              <button type="button" id="panelLangEs" aria-pressed="false">ES</button>
+            </span>
             <button type="button" class="btn btn-ghost btn-small" id="panelBackBtn" data-i18n="backToSite">Voltar ao site</button>
             <button type="button" class="btn btn-navy btn-small" id="panelOutBtn" data-i18n="signOutBtn">Sair</button>
           </span>
         </div>
       </header>
       <div class="wrap panel-body">
+        <div class="panel-cta">
+          <div class="panel-cta-text">
+            <strong data-i18n="newTransTitle">Order a translation</strong>
+            <span data-i18n="newTransHint">Instant quote without leaving your account: upload your documents, choose language and turnaround, see the total and place the order — it appears in your invoices below.</span>
+          </div>
+          <button type="button" class="btn btn-primary panel-new-btn" id="panelNewTransBtn" data-i18n="newTransBtn">New translation</button>
+        </div>
+        <div id="panelQuoteWrap" hidden>
+          <div class="pq-head">
+            <h3 data-i18n="quoteTitle">Instant quote, with a delivery date</h3>
+            <button type="button" class="btn btn-ghost btn-small" id="panelQuoteCloseBtn" data-i18n="newTransClose">Back to my documents</button>
+          </div>
+          <div id="panelQuoteSlot"></div>
+        </div>
         <div class="panel acct-panel">
           <h3 data-i18n="acctDataTitle">Dados da conta</h3>
           <div class="acct-rows">
@@ -1452,6 +1481,7 @@
           pt: {
             navHome: "Início", navQuote: "Orçamento", navPrices: "Preços", navRfe: "RFE", navFirms: "Parceiros", navTrack: "Pedidos", navFaq: "Perguntas",
             navLogin: "Entrar", navSignup: "Criar conta", navPanel: "Meu painel", backToSite: "Voltar ao site", acctDataTitle: "Dados da conta", acctDataName: "Nome", navSecurity: "Segurança",
+            newTransBtn: "Nova tradução", newTransTitle: "Pedir uma tradução", newTransHint: "Orçamento na hora sem sair da sua conta: envie os documentos, escolha idioma e prazo, veja o total e conclua o pedido — ele aparece nas suas invoices aqui embaixo.", newTransClose: "Voltar aos meus documentos",
             badgeSecureUpload: "Upload seguro", badgeEncrypted: "Documentos criptografados", badgePrivate: "Acesso só seu e do seu tradutor",
             uploadPrivacyNote: "Proteção dos seus dados: envie documentos sensíveis somente pela sua conta, com conexão criptografada. Nunca pedimos documentos por e-mail aberto ou WhatsApp.",
             accountTitle: "Sua área segura do cliente", accountSub: "Crie sua conta uma vez e guarde tudo em um só lugar protegido: os documentos que você envia, as traduções que entregamos e o certificado assinado de cada pedido.",
@@ -1684,6 +1714,7 @@
           en: {
             navHome: "Home", navQuote: "Quote", navPrices: "Pricing", navRfe: "RFE", navFirms: "Partners", navTrack: "Orders", navFaq: "FAQ",
             navLogin: "Sign in", navSignup: "Create account", navPanel: "My panel", backToSite: "Back to site", acctDataTitle: "Account details", acctDataName: "Name", navSecurity: "Security",
+            newTransBtn: "New translation", newTransTitle: "Order a translation", newTransHint: "Instant quote without leaving your account: upload your documents, choose language and turnaround, see the total and place the order — it appears in your invoices below.", newTransClose: "Back to my documents",
             badgeSecureUpload: "Secure upload", badgeEncrypted: "Encrypted documents", badgePrivate: "Only you and your translator",
             uploadPrivacyNote: "Protecting your data: send sensitive documents only through your account, over an encrypted connection. We never ask for documents by open e-mail or WhatsApp.",
             accountTitle: "Your secure client area", accountSub: "Create your account once and keep everything in one protected place: the documents you send, the translations we deliver, and the signed certificate for each order.",
@@ -1916,6 +1947,7 @@
           es: {
             navHome: "Inicio", navQuote: "Cotización", navPrices: "Precios", navRfe: "RFE", navFirms: "Socios", navTrack: "Pedidos", navFaq: "Preguntas",
             navLogin: "Iniciar sesión", navSignup: "Crear cuenta", navPanel: "Mi panel", backToSite: "Volver al sitio", acctDataTitle: "Datos de la cuenta", acctDataName: "Nombre", navSecurity: "Seguridad",
+            newTransBtn: "Nueva traducción", newTransTitle: "Pedir una traducción", newTransHint: "Presupuesto al instante sin salir de su cuenta: suba los documentos, elija idioma y plazo, vea el total y complete el pedido — aparecerá en sus facturas aquí abajo.", newTransClose: "Volver a mis documentos",
             badgeSecureUpload: "Carga segura", badgeEncrypted: "Documentos cifrados", badgePrivate: "Solo usted y su traductor",
             uploadPrivacyNote: "Protección de sus datos: envíe documentos sensibles solo desde su cuenta, con conexión cifrada. Nunca pedimos documentos por correo abierto o WhatsApp.",
             accountTitle: "Su área segura de cliente", accountSub: "Cree su cuenta una vez y guarde todo en un solo lugar protegido: los documentos que envía, las traducciones que entregamos y el certificado firmado de cada pedido.",
@@ -2154,10 +2186,10 @@
         function applyLang(next) {
           lang = next;
           document.documentElement.lang = lang === "pt" ? "pt-BR" : lang === "es" ? "es" : "en";
-          document.getElementById("langPt").setAttribute("aria-pressed", lang === "pt" ? "true" : "false");
-          document.getElementById("langEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
-          var esBtn = document.getElementById("langEs");
-          if (esBtn) esBtn.setAttribute("aria-pressed", lang === "es" ? "true" : "false");
+          [["langPt", "pt"], ["langEn", "en"], ["langEs", "es"], ["panelLangPt", "pt"], ["panelLangEn", "en"], ["panelLangEs", "es"]].forEach(function (pair) {
+            var lb = document.getElementById(pair[0]);
+            if (lb) lb.setAttribute("aria-pressed", lang === pair[1] ? "true" : "false");
+          });
           var dict = I18N[lang];
           document.querySelectorAll("[data-i18n]").forEach(function (el) {
             var k = el.getAttribute("data-i18n");
@@ -2186,6 +2218,15 @@
         document.getElementById("langPt").addEventListener("click", function () { applyLang("pt"); });
         document.getElementById("langEn").addEventListener("click", function () { applyLang("en"); });
         document.getElementById("langEs").addEventListener("click", function () { applyLang("es"); });
+        [["panelLangPt", "pt"], ["panelLangEn", "en"], ["panelLangEs", "es"]].forEach(function (pair) {
+          var pb = document.getElementById(pair[0]);
+          if (pb) pb.addEventListener("click", function () {
+            applyLang(pair[1]);
+            if (typeof refreshDocsState === "function") refreshDocsState();
+            if (typeof refreshAuthChrome === "function") refreshAuthChrome();
+            if (typeof renderStrength === "function") renderStrength();
+          });
+        });
 
         /* ============ quote engine ============ */
         var moneyFmt = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
@@ -2408,7 +2449,7 @@
             note.style.display = "block";
             var nameEl = document.getElementById("custName");
             var emailEl = document.getElementById("custEmail");
-            if (typeof demoUserName !== "undefined" && demoUserName) nameEl.value = demoUserName;
+            if (typeof demoUserName !== "undefined" && demoUserName && demoUserName.indexOf("@") === -1) nameEl.value = demoUserName;
             if (typeof demoUserEmail !== "undefined" && demoUserEmail) emailEl.value = demoUserEmail;
           } else {
             gate.style.display = "block";
@@ -2684,6 +2725,16 @@
         var demoUserEmail = "";
         var demoAccountType = "client";
         var demoPartnerCode = "";
+        var demoAccounts = {}; /* in-session registry keyed by e-mail: login restores the name typed at signup instead of overwriting it with the e-mail */
+        function saveDemoAccount() {
+          if (!demoUserEmail) return;
+          demoAccounts[demoUserEmail.toLowerCase()] = { label: demoUserLabel, name: demoUserName, email: demoUserEmail, type: demoAccountType, code: demoPartnerCode };
+        }
+        function displayName() {
+          if (demoUserLabel && demoUserLabel.indexOf("@") === -1) return demoUserLabel;
+          if (demoUserName && demoUserName.indexOf("@") === -1) return demoUserName;
+          return "";
+        }
         var authViews = { login: document.getElementById("viewLogin"), signup: document.getElementById("viewSignup"), docs: document.getElementById("viewDocs"), partner: document.getElementById("viewPartner") };
         function isPartner() { return demoAccountType === "partner"; }
         function refreshDocsState() {
@@ -2695,7 +2746,7 @@
             if (demoLoggedIn) {
               locked.className = "auth-msg"; locked.style.display = "none"; locked.textContent = "";
               content.style.display = "";
-              document.getElementById("docsWelcome").textContent = demoUserLabel ? (t("welcomePrefix") + " " + demoUserLabel) : "";
+              document.getElementById("docsWelcome").textContent = displayName() ? (t("welcomePrefix") + " " + displayName()) : "";
             } else {
               content.style.display = "none";
               locked.className = "auth-msg err"; locked.style.display = "block"; locked.textContent = t("msgLocked");
@@ -2707,7 +2758,7 @@
             if (demoLoggedIn && isPartner()) {
               pLocked.className = "auth-msg"; pLocked.style.display = "none"; pLocked.textContent = "";
               pContent.style.display = "";
-              document.getElementById("partnerWelcome").textContent = demoUserLabel ? (t("welcomePrefix") + " " + demoUserLabel) : "";
+              document.getElementById("partnerWelcome").textContent = displayName() ? (t("welcomePrefix") + " " + displayName()) : "";
               if (demoPartnerCode) {
                 document.getElementById("partnerCode").textContent = demoPartnerCode;
                 document.getElementById("partnerLink").textContent = "guerratranslations.com/?ref=" + demoPartnerCode;
@@ -2751,10 +2802,10 @@
         var partnerMark = document.createElement("span"); partnerMark.style.display = "none";
         authViews.partner.parentNode.insertBefore(partnerMark, authViews.partner);
         function fillAcctData() {
-          var n = document.getElementById("acctDataName"); if (n) n.textContent = demoUserLabel || "—";
+          var n = document.getElementById("acctDataName"); if (n) n.textContent = displayName() || "—";
           var e = document.getElementById("acctDataEmail"); if (e) e.textContent = demoUserEmail || "—";
           var ty = document.getElementById("acctDataType"); if (ty) ty.textContent = demoLoggedIn ? (isPartner() ? t("acctPartner") : t("acctClient")) : "—";
-          var pu = document.getElementById("panelUserName"); if (pu) pu.textContent = demoUserLabel || "";
+          var pu = document.getElementById("panelUserName"); if (pu) pu.textContent = displayName() || "";
         }
         function refreshAuthChrome() {
           var anon = document.getElementById("authAnon");
@@ -2762,7 +2813,7 @@
           if (anon && user) {
             if (demoLoggedIn) {
               anon.style.display = "none"; user.style.display = "";
-              document.getElementById("authUserName").textContent = demoUserLabel;
+              document.getElementById("authUserName").textContent = displayName();
             } else {
               anon.style.display = ""; user.style.display = "none";
             }
@@ -2786,6 +2837,7 @@
           window.scrollTo(0, 0);
         }
         function exitPanel() {
+          if (typeof hidePanelQuote === "function") hidePanelQuote();
           docsMark.parentNode.insertBefore(authViews.docs, docsMark);
           partnerMark.parentNode.insertBefore(authViews.partner, partnerMark);
           panelView.hidden = true;
@@ -2804,6 +2856,60 @@
         }
         document.getElementById("panelBackBtn").addEventListener("click", function () { exitPanel(); window.scrollTo(0, 0); });
         document.getElementById("panelOutBtn").addEventListener("click", doSignOut);
+
+        /* ---- "New translation" inside the panel: the existing quote calculator (upload + page count, language, turnaround, extras, total) moves into the panel view, still signed in; a finished order lands in the panel's invoice list via finalizeInvoice/renderVaultInvoices ---- */
+        var quoteGridEl = document.querySelector("#orcamento .quote-grid");
+        var quoteHomeParent = quoteGridEl ? quoteGridEl.parentNode : null;
+        var quoteHomeNext = quoteGridEl ? quoteGridEl.nextSibling : null;
+        var quoteInPanel = false;
+        function showPanelQuote() {
+          if (!quoteGridEl) return;
+          var wrap = document.getElementById("panelQuoteWrap");
+          var slot = document.getElementById("panelQuoteSlot");
+          if (!wrap || !slot) return;
+          slot.appendChild(quoteGridEl);
+          quoteInPanel = true;
+          wrap.hidden = false;
+          if (typeof renderQuote === "function") renderQuote();
+          wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        function hidePanelQuote() {
+          var wrap = document.getElementById("panelQuoteWrap");
+          if (wrap) wrap.hidden = true;
+          if (!quoteGridEl || !quoteInPanel) return;
+          if (quoteHomeParent) {
+            if (quoteHomeNext && quoteHomeNext.parentNode === quoteHomeParent) quoteHomeParent.insertBefore(quoteGridEl, quoteHomeNext);
+            else quoteHomeParent.appendChild(quoteGridEl);
+          }
+          quoteInPanel = false;
+        }
+        document.getElementById("panelNewTransBtn").addEventListener("click", function () {
+          if (isPartner()) {
+            hidePanelQuote();
+            var pForm = document.getElementById("pOrderForm");
+            if (pForm) {
+              pForm.style.display = "";
+              if (typeof pRenderCalc === "function") pRenderCalc();
+              pForm.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+            return;
+          }
+          showPanelQuote();
+        });
+        var panelQuoteCloseBtn = document.getElementById("panelQuoteCloseBtn");
+        if (panelQuoteCloseBtn) panelQuoteCloseBtn.addEventListener("click", function () {
+          hidePanelQuote();
+          var slotEl = document.getElementById("panelSlot");
+          if (slotEl) slotEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        var successCloseBtn2 = document.getElementById("successCloseBtn");
+        if (successCloseBtn2) successCloseBtn2.addEventListener("click", function () {
+          if (panelMode && quoteInPanel) {
+            hidePanelQuote();
+            var invBox = document.getElementById("vaultInvoices");
+            if (invBox) invBox.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
         document.getElementById("authPanelBtn").addEventListener("click", enterPanel);
         document.getElementById("authOutBtn").addEventListener("click", doSignOut);
         var goSignup = document.getElementById("goSignupBtn");
@@ -2817,7 +2923,10 @@
           var email = document.getElementById("loginEmail").value.trim();
           var pass = document.getElementById("loginPass").value;
           if (!validEmail(email) || !pass) { setMsg("loginMsg", t("msgLoginErr"), false); return; }
-          demoLoggedIn = true; demoUserLabel = email; demoUserEmail = email;
+          var knownAcct = demoAccounts[email.toLowerCase()];
+          demoLoggedIn = true; demoUserEmail = email;
+          if (knownAcct) { demoUserLabel = knownAcct.label; demoUserName = knownAcct.name; demoAccountType = knownAcct.type; if (knownAcct.code) demoPartnerCode = knownAcct.code; }
+          else { demoUserLabel = ""; demoUserName = ""; }
           setMsg("loginMsg", t("msgLoginOk"), true);
           showToast(t("msgLoginOk"));
           refreshAuthChrome();
@@ -2866,11 +2975,12 @@
           if (signupType === "partner") {
             var firm = document.getElementById("signupFirm").value.trim();
             var resp = document.getElementById("signupResp").value.trim();
-            if (!firm || !resp || !validEmail(email)) { setMsg("signupMsg", t("msgPartnerErr"), false); return; }
+            if (!firm || !resp || !validEmail(email) || validEmail(firm) || validEmail(resp)) { setMsg("signupMsg", t("msgPartnerErr"), false); return; }
             if (p1 !== p2) { setMsg("signupMsg", t("msgPassMismatch"), false); return; }
             if (passScore(p1) < 3) { setMsg("signupMsg", t("msgPassWeak"), false); return; }
             demoLoggedIn = true; demoAccountType = "partner"; demoUserLabel = firm; demoUserName = resp; demoUserEmail = email;
             if (!demoPartnerCode) demoPartnerCode = "GT-PARCEIRO-" + (1000 + Math.floor(Math.random() * 9000));
+            saveDemoAccount();
             setMsg("signupMsg", t("msgPartnerOk"), true);
             showToast(t("msgPartnerOk"));
             refreshAuthChrome();
@@ -2879,10 +2989,11 @@
             return;
           }
           var name = document.getElementById("signupName").value.trim();
-          if (!name || !validEmail(email)) { setMsg("signupMsg", t("msgSignupErr"), false); return; }
+          if (!name || !validEmail(email) || validEmail(name)) { setMsg("signupMsg", t("msgSignupErr"), false); return; }
           if (p1 !== p2) { setMsg("signupMsg", t("msgPassMismatch"), false); return; }
           if (passScore(p1) < 3) { setMsg("signupMsg", t("msgPassWeak"), false); return; }
           demoLoggedIn = true; demoAccountType = "client"; demoUserLabel = name; demoUserName = name; demoUserEmail = email;
+          saveDemoAccount();
           setMsg("signupMsg", t("msgSignupOk"), true);
           showToast(t("msgSignupOk"));
           refreshAuthChrome();
