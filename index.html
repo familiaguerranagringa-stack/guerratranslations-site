@@ -450,6 +450,10 @@
       .ref-box .ref-label { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
       .ref-box .order-code { display: inline-block; padding: 6px 12px; font-size: 15px; }
       .ref-link { font-family: "IBM Plex Mono", monospace; font-size: 13.5px; word-break: break-all; }
+      .panel .field input[type="text"], .panel .field input[type="email"], .panel .field input[type="tel"] { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); min-height: 44px; }
+      .p-sum { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 6px 16px 14px; margin-top: 18px; }
+      .p-sum .sum-row { color: var(--ink-soft); border-bottom: 1px dashed var(--line); }
+      .p-sum .sum-total { color: var(--ink); border-top: 2px solid var(--line); }
       .strength { margin-top: 8px; }
       .strength-track { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--line); }
       .strength-fill { height: 100%; width: 0%; background: var(--danger); border-radius: 999px; transition: width .2s ease, background .2s ease; }
@@ -1171,7 +1175,109 @@
                 </div>
                 <span class="field-label" data-i18n="commSection">Your commission</span>
                 <p style="margin:0" data-i18n="partnerCommText">You earn a 30% commission on every completed order from clients you refer — paid monthly by direct deposit, with a per-case statement.</p>
+                <span class="field-label" data-i18n="pNewOrder">New order for a client</span>
+                <p style="margin:0 0 12px" data-i18n="pNewOrderSub">Build the order right here in your area: the invoice is issued in the client's name, exactly as if they had ordered directly on the site — your firm's name does not appear on the invoice. The order is linked to your referral code and the 30% commission lands in your statement.</p>
+                <button type="button" class="btn btn-navy" id="pNewOrderBtn" data-i18n="pNewOrder">New order for a client</button>
+                <div id="pOrderForm" style="display:none;margin-top:16px">
+                  <p class="auth-msg" id="pOrderMsg" role="alert"></p>
+                  <div class="field">
+                    <label for="pClientName" data-i18n="pClientName">Client's full name (as in passport)</label>
+                    <input type="text" id="pClientName" autocomplete="off" />
+                  </div>
+                  <div class="field">
+                    <label for="pClientEmail" data-i18n="pClientEmail">Client's e-mail</label>
+                    <input type="email" id="pClientEmail" autocomplete="off" />
+                  </div>
+                  <span class="field-label" data-i18n="pDocsT">1 · Client's documents</span>
+                  <div class="dropzone" id="pDropzone" role="button" tabindex="0" aria-label="Client documents">
+                    <div class="dz-title" data-i18n="dzTitle">Drag files here or tap to choose</div>
+                    <div class="dz-sub" data-i18n="dzSub">At this step files stay on your device only — nothing is uploaded before payment.</div>
+                  </div>
+                  <input type="file" id="pFileInput" accept=".pdf,.jpg,.jpeg,.png,.webp" multiple hidden />
+                  <ul class="file-list" id="pFileList"></ul>
+                  <span class="field-label" data-i18n="langLabel">2 · Source language</span>
+                  <div class="seg" role="radiogroup" aria-label="Source language">
+                    <label>
+                      <input type="radio" name="ppair" value="pt" checked />
+                      <span style="flex:1">
+                        <span class="seg-title"><span data-i18n="langPt">Português (Brasil) → Inglês</span></span>
+                        <span class="seg-sub" data-i18n="langPtSub">Certidões, holerites, FGTS, IRPF e dossiês completos</span>
+                      </span>
+                    </label>
+                    <label>
+                      <input type="radio" name="ppair" value="es" />
+                      <span style="flex:1">
+                        <span class="seg-title"><span data-i18n="langEs">Español → Inglés</span></span>
+                        <span class="seg-sub" data-i18n="langEsSub">Actas, antecedentes, estados de cuenta — mesmo preço e mesmo prazo</span>
+                      </span>
+                    </label>
+                    <label>
+                      <input type="radio" name="ppair" value="enpt" />
+                      <span style="flex:1">
+                        <span class="seg-title"><span data-i18n="langEnPt">English → Portuguese</span></span>
+                        <span class="seg-sub" data-i18n="langEnPtSub">US documents for Brazil — same price, same turnaround</span>
+                      </span>
+                    </label>
+                    <label>
+                      <input type="radio" name="ppair" value="enes" />
+                      <span style="flex:1">
+                        <span class="seg-title"><span data-i18n="langEnEs">English → Spanish</span></span>
+                        <span class="seg-sub" data-i18n="langEnEsSub">US documents for Spanish-speaking countries — same price, same turnaround</span>
+                      </span>
+                    </label>
+                  </div>
+                  <span class="field-label" data-i18n="speedLabel">3 · Turnaround</span>
+                  <div class="seg" role="radiogroup" aria-label="Turnaround">
+                    <label>
+                      <input type="radio" name="pspeed" value="standard" checked />
+                      <span style="flex:1">
+                        <span class="seg-title"><span data-i18n="speedStd">Standard</span><span class="price" data-i18n="speedStdPrice">US$ 16.95/page</span></span>
+                        <span class="seg-sub" data-i18n="speedStdSub">12–24h up to 10 pages · 24–48h for larger dossiers</span>
+                      </span>
+                    </label>
+                    <label>
+                      <input type="radio" name="pspeed" value="rush" />
+                      <span style="flex:1">
+                        <span class="seg-title"><span data-i18n="speedRush">Rush 6h</span><span class="price" data-i18n="speedRushPrice">US$ 24.95/page total</span></span>
+                        <span class="seg-sub" data-i18n="speedRushSub">Up to 10 pages, delivered in 6 hours</span>
+                      </span>
+                    </label>
+                    <label>
+                      <input type="radio" name="pspeed" value="superrush" />
+                      <span style="flex:1">
+                        <span class="seg-title"><span data-i18n="speedSuper">Super Rush · RFE lane 2h</span><span class="price" data-i18n="speedSuperPrice">US$ 34.95/page total</span></span>
+                        <span class="seg-sub" data-i18n="speedSuperSub">Up to 3 pages in 2 hours — built for RFE deadlines</span>
+                      </span>
+                    </label>
+                  </div>
+                  <span class="field-label" data-i18n="addonsLabel">4 · Extras (optional)</span>
+                  <div class="seg addon">
+                    <label>
+                      <input type="checkbox" id="pAddonNotary" />
+                      <span style="flex:1">
+                        <span class="seg-title"><span data-i18n="addonNotary">Notarized certificate</span><span class="price">+US$ 14,95</span></span>
+                        <span class="seg-sub" data-i18n="addonNotarySub">USCIS does not require it — useful for courts, schools or consulates</span>
+                      </span>
+                    </label>
+                    <label>
+                      <input type="checkbox" id="pAddonMail" />
+                      <span style="flex:1">
+                        <span class="seg-title"><span data-i18n="addonMail">Printed copy by mail (USPS)</span><span class="price">+US$ 9,95</span></span>
+                        <span class="seg-sub" data-i18n="addonMailSub">Printed and mailed to a US address</span>
+                      </span>
+                    </label>
+                  </div>
+                  <div class="p-sum">
+                    <div class="sum-row"><span data-i18n="sumPages">Pages</span><span id="pPagesValue">0</span></div>
+                    <div class="sum-row"><span data-i18n="deliveryLabel">Promised delivery</span><span id="pDeliveryValue">—</span></div>
+                    <div class="sum-row"><span data-i18n="pCommLine">Your commission (30%)</span><span id="pCommValue">US$ 0.00</span></div>
+                    <div class="sum-total"><span class="t-label" data-i18n="sumTotal">Total</span><span class="t-value" id="pTotalValue" style="font-size:22px">US$ 0.00</span></div>
+                  </div>
+                  <button type="button" class="btn btn-ghost" id="pInvoiceBtn" style="width:100%;margin-top:14px" data-i18n="pInvoiceBtn">View invoice (in the client's name)</button>
+                  <button type="button" class="btn btn-primary" id="pPlaceBtn" style="width:100%;margin-top:8px" data-i18n="pPlaceBtn">Place the client's order</button>
+                </div>
                 <span class="field-label" data-i18n="stmtSection">Referrals &amp; statement</span>
+                <div class="vault-list" id="partnerOrdersList" style="margin-top:0"></div>
                 <div class="vault-list" style="margin-top:0">
                   <div class="vault-item">
                     <div class="v-main"><div class="v-name">GT-DEMO-P1 <span class="demo-tag">DEMO</span></div><div class="v-meta" data-i18n="refMeta1">54 pages · Order US$ 915.30 · Commission US$ 274.59</div></div>
@@ -1306,6 +1412,14 @@
           <div class="sum-row"><span data-i18n="deliveryLabel">Entrega prometida</span><span id="mDelivery">—</span></div>
           <div class="sum-total"><span class="t-label" data-i18n="sumTotal">Total</span><span class="t-value" id="mTotal">US$ 16,95</span></div>
           <div style="height:18px"></div>
+          <div class="auth-msg err" id="checkoutGate" style="display:none">
+            <span data-i18n="mLoginGate">Para concluir o pedido, entre na sua conta ou crie uma — é rápido e é onde você acompanha e baixa suas traduções.</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+              <button type="button" class="btn btn-navy btn-small" id="gateLoginBtn" data-i18n="navLogin">Entrar</button>
+              <button type="button" class="btn btn-ghost btn-small" id="gateSignupBtn" data-i18n="navSignup">Criar conta</button>
+            </div>
+          </div>
+          <p class="auth-msg ok" id="checkoutAccountNote" style="display:none"><span data-i18n="mFromAccount">Você está na sua conta: o nome e o e-mail abaixo vêm do seu cadastro e são os que saem no invoice e recebem a entrega.</span></p>
           <div class="field">
             <label for="custName" data-i18n="mName">Nome completo (como no passaporte)</label>
             <input type="text" id="custName" autocomplete="name" />
@@ -1584,7 +1698,16 @@
             invNote: "Simulação do protótipo — nenhuma cobrança real foi feita e nada foi salvo. No site publicado, este invoice é gerado a partir do seu pedido confirmado e fica guardado na sua área do cliente.",
             invPrint: "Imprimir / Salvar em PDF", invDownload: "Baixar (.html)",
             invDemoClient: "Cliente fictício de demonstração", invNoClient: "Nome / e-mail ainda não informados",
-            dueBy: "previsto até"
+            dueBy: "previsto até",
+            mLoginGate: "Para concluir o pedido, entre na sua conta ou crie uma — é rápido e é onde você acompanha e baixa suas traduções.",
+            mFromAccount: "Você está na sua conta: o nome e o e-mail abaixo vêm do seu cadastro e são os que saem no invoice e recebem a entrega.",
+            pNewOrder: "Novo pedido para um cliente",
+            pNewOrderSub: "Monte o pedido aqui, na sua área: o invoice sai em nome do cliente, exatamente como se ele tivesse pedido direto no site — o nome do seu escritório não aparece no invoice. O pedido fica vinculado ao seu código de indicação e a comissão de 30% entra no seu extrato.",
+            pClientName: "Nome completo do cliente (como no passaporte)", pClientEmail: "E-mail do cliente", pDocsT: "1 · Documentos do cliente",
+            pCommLine: "Sua comissão (30%)", pInvoiceBtn: "Ver invoice (em nome do cliente)", pPlaceBtn: "Confirmar pedido do cliente",
+            pOrderErr: "Preencha o nome completo e um e-mail válido do cliente e envie ao menos um documento com as páginas contadas.",
+            pOrderPlaced: function (code, name, comm) { return "Pedido " + code + " criado para " + name + " (demonstração): invoice em nome do cliente e comissão de " + comm + " creditada no seu extrato."; },
+            stmtMeta: function (pages, total, comm) { return pages + " " + (pages === 1 ? "página" : "páginas") + " · Pedido de " + total + " · Comissão de " + comm; }
           },
           en: {
             protoBadge: "Prototype",
@@ -1819,7 +1942,16 @@
             invNote: "Prototype simulation — no real charge was made and nothing was saved. On the live site, this invoice is generated from your confirmed order and kept in your client area.",
             invPrint: "Print / Save as PDF", invDownload: "Download (.html)",
             invDemoClient: "Fictitious demo client", invNoClient: "Name / e-mail not provided yet",
-            dueBy: "due by"
+            dueBy: "due by",
+            mLoginGate: "To complete your order, sign in or create an account — it's quick, and it's where you track your order and download your translations.",
+            mFromAccount: "You're signed in: the name and e-mail below come from your account — they're what appears on the invoice and receives the delivery.",
+            pNewOrder: "New order for a client",
+            pNewOrderSub: "Build the order right here in your area: the invoice is issued in the client's name, exactly as if they had ordered directly on the site — your firm's name does not appear on the invoice. The order is linked to your referral code and the 30% commission lands in your statement.",
+            pClientName: "Client's full name (as in passport)", pClientEmail: "Client's e-mail", pDocsT: "1 · Client's documents",
+            pCommLine: "Your commission (30%)", pInvoiceBtn: "View invoice (in the client's name)", pPlaceBtn: "Place the client's order",
+            pOrderErr: "Fill in the client's full name and a valid e-mail, and add at least one document with its pages counted.",
+            pOrderPlaced: function (code, name, comm) { return "Order " + code + " created for " + name + " (demo): invoice in the client's name and a " + comm + " commission credited to your statement."; },
+            stmtMeta: function (pages, total, comm) { return pages + " " + (pages === 1 ? "page" : "pages") + " · Order " + total + " · Commission " + comm; }
           }          ,
           es: {
             protoBadge: "Prototipo",
@@ -2054,7 +2186,16 @@
             invNote: "Simulación del prototipo — no se hizo ningún cargo real y nada se guardó. En el sitio publicado, esta factura se genera desde su pedido confirmado y queda guardada en su área de cliente.",
             invPrint: "Imprimir / Guardar en PDF", invDownload: "Descargar (.html)",
             invDemoClient: "Cliente ficticio de demostración", invNoClient: "Nombre / correo aún no indicados",
-            dueBy: "previsto hasta el"
+            dueBy: "previsto hasta el",
+            mLoginGate: "Para completar su pedido, inicie sesión o cree una cuenta — es rápido y es donde sigue su pedido y descarga sus traducciones.",
+            mFromAccount: "Ya inició sesión: el nombre y el correo de abajo vienen de su cuenta — son los que salen en la factura y reciben la entrega.",
+            pNewOrder: "Nuevo pedido para un cliente",
+            pNewOrderSub: "Arme el pedido aquí mismo, en su área: la factura sale a nombre del cliente, exactamente como si él hubiera pedido directo en el sitio — el nombre de su despacho no aparece en la factura. El pedido queda vinculado a su código de referencia y la comisión del 30% entra en su estado de cuenta.",
+            pClientName: "Nombre completo del cliente (como en el pasaporte)", pClientEmail: "Correo del cliente", pDocsT: "1 · Documentos del cliente",
+            pCommLine: "Su comisión (30%)", pInvoiceBtn: "Ver factura (a nombre del cliente)", pPlaceBtn: "Confirmar el pedido del cliente",
+            pOrderErr: "Complete el nombre completo y un correo válido del cliente y agregue al menos un documento con las páginas contadas.",
+            pOrderPlaced: function (code, name, comm) { return "Pedido " + code + " creado para " + name + " (demo): factura a nombre del cliente y comisión de " + comm + " acreditada en su estado de cuenta."; },
+            stmtMeta: function (pages, total, comm) { return pages + " " + (pages === 1 ? "página" : "páginas") + " · Pedido de " + total + " · Comisión de " + comm; }
           }
         };
         var lang = "en";
@@ -2090,6 +2231,9 @@
           if (lastOrder) renderTracking();
           if (typeof renderVaultInvoices === "function") renderVaultInvoices();
           if (typeof refreshInvoiceDoc === "function") refreshInvoiceDoc();
+          if (typeof pRenderFiles === "function") pRenderFiles();
+          if (typeof pRenderCalc === "function") pRenderCalc();
+          if (typeof renderPartnerOrders === "function") renderPartnerOrders();
         }
         document.getElementById("langPt").addEventListener("click", function () { applyLang("pt"); });
         document.getElementById("langEn").addEventListener("click", function () { applyLang("en"); });
@@ -2307,6 +2451,22 @@
         var backdrop = document.getElementById("modalBackdrop");
         var lastOrder = null;
         var orderSeq = 1041;
+        var checkoutPending = false;
+        function refreshCheckoutAuth() {
+          var gate = document.getElementById("checkoutGate");
+          var note = document.getElementById("checkoutAccountNote");
+          if (typeof demoLoggedIn !== "undefined" && demoLoggedIn) {
+            gate.style.display = "none";
+            note.style.display = "block";
+            var nameEl = document.getElementById("custName");
+            var emailEl = document.getElementById("custEmail");
+            if (typeof demoUserName !== "undefined" && demoUserName) nameEl.value = demoUserName;
+            if (typeof demoUserEmail !== "undefined" && demoUserEmail) emailEl.value = demoUserEmail;
+          } else {
+            gate.style.display = "block";
+            note.style.display = "none";
+          }
+        }
         function openModal() {
           var s = getState();
           document.getElementById("mPages").textContent = s.pages;
@@ -2319,14 +2479,34 @@
           document.getElementById("checkoutView").style.display = "";
           document.getElementById("successView").style.display = "none";
           ensurePendingInvoice();
+          refreshCheckoutAuth();
           backdrop.classList.add("open");
         }
         function closeModal() { backdrop.classList.remove("open"); }
         document.getElementById("checkoutBtn").addEventListener("click", openModal);
         document.getElementById("cancelBtn").addEventListener("click", closeModal);
+        document.getElementById("gateLoginBtn").addEventListener("click", function () {
+          checkoutPending = true;
+          closeModal();
+          setAuthView("login");
+          document.getElementById("conta").scrollIntoView({ behavior: "smooth" });
+        });
+        document.getElementById("gateSignupBtn").addEventListener("click", function () {
+          checkoutPending = true;
+          closeModal();
+          setAuthView("signup");
+          document.getElementById("conta").scrollIntoView({ behavior: "smooth" });
+        });
         backdrop.addEventListener("click", function (e) { if (e.target === backdrop) closeModal(); });
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
         document.getElementById("payBtn").addEventListener("click", function () {
+          if (typeof demoLoggedIn === "undefined" || !demoLoggedIn) {
+            refreshCheckoutAuth();
+            var gate = document.getElementById("checkoutGate");
+            if (gate) gate.scrollIntoView({ block: "nearest", behavior: "smooth" });
+            showToast(t("mLoginGate"));
+            return;
+          }
           var s = getState();
           orderSeq += 1;
           lastOrder = { code: "GT-" + orderSeq, placedAt: new Date(), delivery: s.delivery, pages: s.pages, total: s.total };
@@ -2589,6 +2769,8 @@
         /* ============ client area (prototype simulation — in-memory only, nothing saved) ============ */
         var demoLoggedIn = false;
         var demoUserLabel = "";
+        var demoUserName = "";
+        var demoUserEmail = "";
         var demoAccountType = "client";
         var demoPartnerCode = "";
         var authViews = { login: document.getElementById("viewLogin"), signup: document.getElementById("viewSignup"), docs: document.getElementById("viewDocs"), partner: document.getElementById("viewPartner") };
@@ -2652,10 +2834,11 @@
           var pass = document.getElementById("loginPass").value;
           var code = document.getElementById("loginCode").value.trim();
           if (!validEmail(email) || !pass || !/^\d{6}$/.test(code)) { setMsg("loginMsg", t("msgLoginErr"), false); return; }
-          demoLoggedIn = true; demoUserLabel = email;
+          demoLoggedIn = true; demoUserLabel = email; demoUserEmail = email;
           setMsg("loginMsg", t("msgLoginOk"), true);
           showToast(t("msgLoginOk"));
           setAuthView("docs");
+          if (checkoutPending) { checkoutPending = false; openModal(); }
         });
         function passScore(v) {
           var s = 0;
@@ -2703,33 +2886,35 @@
             if (!firm || !resp || !whats || !validEmail(email)) { setMsg("signupMsg", t("msgPartnerErr"), false); return; }
             if (p1 !== p2) { setMsg("signupMsg", t("msgPassMismatch"), false); return; }
             if (passScore(p1) < 3) { setMsg("signupMsg", t("msgPassWeak"), false); return; }
-            demoLoggedIn = true; demoAccountType = "partner"; demoUserLabel = firm;
+            demoLoggedIn = true; demoAccountType = "partner"; demoUserLabel = firm; demoUserName = resp; demoUserEmail = email;
             if (!demoPartnerCode) demoPartnerCode = "GT-PARCEIRO-" + (1000 + Math.floor(Math.random() * 9000));
             setMsg("signupMsg", t("msgPartnerOk"), true);
             showToast(t("msgPartnerOk"));
             setAuthView("docs");
+            if (checkoutPending) { checkoutPending = false; openModal(); }
             return;
           }
           var name = document.getElementById("signupName").value.trim();
           if (!name || !validEmail(email)) { setMsg("signupMsg", t("msgSignupErr"), false); return; }
           if (p1 !== p2) { setMsg("signupMsg", t("msgPassMismatch"), false); return; }
           if (passScore(p1) < 3) { setMsg("signupMsg", t("msgPassWeak"), false); return; }
-          demoLoggedIn = true; demoAccountType = "client"; demoUserLabel = name;
+          demoLoggedIn = true; demoAccountType = "client"; demoUserLabel = name; demoUserName = name; demoUserEmail = email;
           setMsg("signupMsg", t("msgSignupOk"), true);
           showToast(t("msgSignupOk"));
           setAuthView("docs");
+          if (checkoutPending) { checkoutPending = false; openModal(); }
         });
         document.querySelectorAll(".dl-demo:not([disabled])").forEach(function (b) {
           b.addEventListener("click", function () { showToast(t("downloadDemo")); });
         });
         document.getElementById("signOutBtn").addEventListener("click", function () {
-          demoLoggedIn = false; demoUserLabel = "";
+          demoLoggedIn = false; demoUserLabel = ""; demoUserName = ""; demoUserEmail = "";
           showToast(t("signedOut"));
           setAuthView("login");
         });
         var signOut2 = document.getElementById("signOutBtn2");
         if (signOut2) signOut2.addEventListener("click", function () {
-          demoLoggedIn = false; demoUserLabel = "";
+          demoLoggedIn = false; demoUserLabel = ""; demoUserName = ""; demoUserEmail = "";
           showToast(t("signedOut"));
           setAuthView("login");
         });
@@ -2761,6 +2946,188 @@
           if (b) b.addEventListener("click", function () { renderStrength(); refreshDocsState(); });
         });
         refreshDocsState();
+
+        /* ============ partner: order placed for a client (prototype simulation — invoice in the client's name, order linked to the partner's referral code) ============ */
+        var pFiles = []; /* partner-order files: {name, pages|null, status, type} */
+        var pPendingInvoice = null;
+        var partnerOrders = []; /* {code, clientName, pages, total, commission, invoice} */
+        function pGetState() {
+          var pages = pFiles.reduce(function (a, f) { return a + (typeof f.pages === "number" ? f.pages : 0); }, 0);
+          if (pages > 2000) pages = 2000;
+          var speedEl = document.querySelector('input[name="pspeed"]:checked');
+          var speed = speedEl ? speedEl.value : "standard";
+          var pairEl = document.querySelector('input[name="ppair"]:checked');
+          var pair = pairEl ? pairEl.value : "pt";
+          var extras = 0;
+          if (document.getElementById("pAddonNotary").checked) extras += 14.95;
+          if (document.getElementById("pAddonMail").checked) extras += 9.95;
+          var effPer = effPerFor(speed);
+          var total = effPer * pages + extras;
+          return { pages: pages, speed: speed, pair: pair, effPer: effPer, extras: extras, total: total, delivery: new Date(Date.now() + hoursFor(pages, speed) * 3600 * 1000) };
+        }
+        function pRenderCalc() {
+          var s = pGetState();
+          var pv = document.getElementById("pPagesValue"); if (pv) pv.textContent = s.pages;
+          var tv = document.getElementById("pTotalValue"); if (tv) tv.textContent = money(s.total);
+          var cv = document.getElementById("pCommValue"); if (cv) cv.textContent = money(Math.round(s.total * 30) / 100);
+          var dv = document.getElementById("pDeliveryValue"); if (dv) dv.textContent = s.pages > 0 ? fmtDate(s.delivery) : "—";
+          var anyCounted = pFiles.some(function (f) { return typeof f.pages === "number"; });
+          var pb = document.getElementById("pPlaceBtn"); if (pb) pb.disabled = !anyCounted;
+          var ib = document.getElementById("pInvoiceBtn"); if (ib) ib.disabled = !anyCounted;
+        }
+        function pRenderFiles() {
+          var ul = document.getElementById("pFileList");
+          if (!ul) return;
+          ul.innerHTML = "";
+          var types = t("docTypes") || {};
+          pFiles.forEach(function (f, idx) {
+            var li = document.createElement("li");
+            var main = document.createElement("div"); main.className = "f-main";
+            var name = document.createElement("span"); name.className = "fname"; name.textContent = f.name;
+            main.appendChild(name);
+            var det = document.createElement("span"); det.className = "fdetect";
+            det.textContent = f.status === "counting" ? t("identifying") : (types[f.type] || types.doc || "");
+            main.appendChild(det);
+            var pg = document.createElement("span"); pg.className = "fpages";
+            if (f.status === "counting") pg.textContent = t("counting");
+            else if (f.status === "error") pg.textContent = t("countFail");
+            else pg.textContent = f.pages + " " + (f.pages === 1 ? t("pageWord") : t("pagesWord"));
+            var rm = document.createElement("button"); rm.type = "button"; rm.textContent = "✕"; rm.setAttribute("aria-label", "Remover " + f.name);
+            rm.addEventListener("click", function () { pFiles.splice(idx, 1); pOnFilesChanged(); showToast(t("removed")); });
+            li.appendChild(main); li.appendChild(pg); li.appendChild(rm);
+            ul.appendChild(li);
+          });
+        }
+        function pOnFilesChanged() { pRenderFiles(); pRenderCalc(); }
+        function pAddFiles(fileListObj) {
+          Array.prototype.slice.call(fileListObj).forEach(function (file) {
+            var entry = { name: file.name, pages: null, status: "counting", type: identifyDoc(file.name, "") };
+            pFiles.push(entry);
+            var isPdf = /\.pdf$/i.test(file.name) || file.type === "application/pdf";
+            var isImg = /^image\//.test(file.type) || /\.(jpe?g|png|webp)$/i.test(file.name);
+            if (isPdf) {
+              file.arrayBuffer().then(function (buf) {
+                var raw = "";
+                try { raw = new TextDecoder("latin1").decode(buf); } catch (e) { raw = ""; }
+                var n = countPdfPages(raw);
+                entry.type = identifyDoc(file.name, raw);
+                if (window.pdfjsLib) {
+                  pdfjsLib.getDocument({ data: buf.slice(0) }).promise.then(function (pdf) {
+                    if (!n) n = pdf.numPages;
+                    return extractPdfText(pdf).then(function (txt) {
+                      if (txt) entry.type = identifyDoc(file.name, raw.slice(0, 20000) + " " + txt);
+                      entry.pages = n || pdf.numPages; entry.status = "ok"; pOnFilesChanged();
+                    });
+                  }).catch(function () {
+                    if (n > 0) { entry.pages = n; entry.status = "ok"; }
+                    else { entry.pages = 1; entry.status = "error"; }
+                    pOnFilesChanged();
+                  });
+                } else if (n > 0) {
+                  entry.pages = n; entry.status = "ok"; pOnFilesChanged();
+                } else {
+                  entry.pages = 1; entry.status = "error"; pOnFilesChanged();
+                }
+              }).catch(function () {
+                entry.pages = 1; entry.status = "error"; pOnFilesChanged();
+              });
+            } else if (isImg) {
+              entry.pages = 1; entry.status = "ok"; pOnFilesChanged();
+            } else {
+              entry.pages = 1; entry.status = "error"; pOnFilesChanged();
+            }
+          });
+          pOnFilesChanged();
+        }
+        var pDropzone = document.getElementById("pDropzone");
+        var pFileInput = document.getElementById("pFileInput");
+        if (pDropzone && pFileInput) {
+          pDropzone.addEventListener("click", function () { pFileInput.click(); });
+          pDropzone.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pFileInput.click(); } });
+          ["dragenter", "dragover"].forEach(function (ev) {
+            pDropzone.addEventListener(ev, function (e) { e.preventDefault(); pDropzone.classList.add("drag"); });
+          });
+          ["dragleave", "drop"].forEach(function (ev) {
+            pDropzone.addEventListener(ev, function (e) { e.preventDefault(); pDropzone.classList.remove("drag"); });
+          });
+          pDropzone.addEventListener("drop", function (e) { pAddFiles(e.dataTransfer.files); });
+          pFileInput.addEventListener("change", function () { pAddFiles(pFileInput.files); pFileInput.value = ""; });
+        }
+        document.querySelectorAll('input[name="pspeed"], input[name="ppair"], #pAddonNotary, #pAddonMail').forEach(function (el) {
+          el.addEventListener("change", pRenderCalc);
+        });
+        var pToggleBtn = document.getElementById("pNewOrderBtn");
+        if (pToggleBtn) pToggleBtn.addEventListener("click", function () {
+          var form = document.getElementById("pOrderForm");
+          var show = form.style.display === "none";
+          form.style.display = show ? "" : "none";
+          if (show) pRenderCalc();
+        });
+        function pEnsureInvoice() {
+          var s = pGetState();
+          if (!pPendingInvoice) {
+            pPendingInvoice = { number: invNumberNext(), issueDate: new Date(), paid: false, orderCode: null, demo: false };
+          }
+          pPendingInvoice.pair = s.pair;
+          pPendingInvoice.speed = s.speed;
+          pPendingInvoice.pages = s.pages;
+          pPendingInvoice.effPer = s.effPer;
+          pPendingInvoice.notary = document.getElementById("pAddonNotary").checked;
+          pPendingInvoice.mail = document.getElementById("pAddonMail").checked;
+          pPendingInvoice.total = s.total;
+          pPendingInvoice.delivery = s.delivery;
+          /* billed to the CLIENT — the firm's name never goes on this invoice */
+          pPendingInvoice.clientName = document.getElementById("pClientName").value.trim();
+          pPendingInvoice.clientEmail = document.getElementById("pClientEmail").value.trim();
+          pPendingInvoice.partnerRef = demoPartnerCode; /* internal link to the referral code — never printed on the invoice */
+          pPendingInvoice.docs = pFiles.filter(function (f) { return typeof f.pages === "number"; }).map(function (f) {
+            return { name: f.name, type: f.type || "doc", pages: f.pages };
+          });
+          return pPendingInvoice;
+        }
+        function renderPartnerOrders() {
+          var box = document.getElementById("partnerOrdersList");
+          if (!box) return;
+          box.innerHTML = "";
+          partnerOrders.forEach(function (o) {
+            var item = document.createElement("div"); item.className = "vault-item";
+            var main = document.createElement("div"); main.className = "v-main";
+            var nm = document.createElement("div"); nm.className = "v-name"; nm.textContent = o.code + " · " + o.clientName;
+            var meta = document.createElement("div"); meta.className = "v-meta";
+            meta.textContent = t("stmtMeta")(o.pages, money(o.total), money(o.commission));
+            main.appendChild(nm); main.appendChild(meta);
+            var pill = document.createElement("span"); pill.className = "status-pill st-review"; pill.textContent = t("stPending");
+            var btn = document.createElement("button");
+            btn.type = "button"; btn.className = "btn btn-primary btn-small"; btn.textContent = t("invViewBtn");
+            btn.addEventListener("click", function () { openInvoice(o.invoice); });
+            item.appendChild(main); item.appendChild(pill); item.appendChild(btn);
+            box.appendChild(item);
+          });
+        }
+        var pInvoiceBtn = document.getElementById("pInvoiceBtn");
+        if (pInvoiceBtn) pInvoiceBtn.addEventListener("click", function () { openInvoice(pEnsureInvoice()); });
+        var pPlaceBtn = document.getElementById("pPlaceBtn");
+        if (pPlaceBtn) pPlaceBtn.addEventListener("click", function () {
+          var name = document.getElementById("pClientName").value.trim();
+          var email = document.getElementById("pClientEmail").value.trim();
+          var s = pGetState();
+          if (!name || !validEmail(email) || s.pages < 1) { setMsg("pOrderMsg", t("pOrderErr"), false); return; }
+          orderSeq += 1;
+          var code = "GT-" + orderSeq;
+          var inv = pEnsureInvoice();
+          inv.paid = true;
+          inv.orderCode = code;
+          var commission = Math.round(s.total * 30) / 100;
+          partnerOrders.unshift({ code: code, clientName: name, pages: s.pages, total: s.total, commission: commission, invoice: inv });
+          pPendingInvoice = null;
+          renderPartnerOrders();
+          var msg = t("pOrderPlaced")(code, name, money(commission));
+          setMsg("pOrderMsg", msg, true);
+          showToast(msg);
+        });
+        pRenderFiles();
+        pRenderCalc();
+        renderPartnerOrders();
 
         applyLang("en");
       })();
