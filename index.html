@@ -1456,6 +1456,41 @@
       (function () {
         "use strict";
 
+        /* ============ hash-free in-page navigation ============
+           Internal links (menu, logo, section CTAs) scroll smoothly to
+           their section WITHOUT writing #section into the URL, so the
+           address bar stays clean and Enter reloads the page.
+           A hash present when the page is opened is left untouched here,
+           so the browser's initial jump to that section still works;
+           it is only cleared (without reload) on the next in-page click. */
+        document.addEventListener("click", function (e) {
+          var node = e.target;
+          var link = null;
+          while (node && node !== document) {
+            if (node.tagName === "A") {
+              var href = node.getAttribute("href") || "";
+              if (href.charAt(0) === "#") { link = node; }
+              break;
+            }
+            node = node.parentNode;
+          }
+          if (!link) return;
+          var hash = link.getAttribute("href") || "";
+          e.preventDefault();
+          var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          var behavior = reduceMotion ? "auto" : "smooth";
+          if (hash === "#" || hash === "#top") {
+            window.scrollTo({ top: 0, behavior: behavior });
+          } else {
+            var target = null;
+            try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (err) { target = document.getElementById(hash.slice(1)); }
+            if (target) target.scrollIntoView({ behavior: behavior, block: "start" });
+          }
+          if (window.location.hash) {
+            try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (err2) { /* keep hash if history is unavailable */ }
+          }
+        });
+
         /* ============ i18n ============ */
         var I18N = {
           pt: {
