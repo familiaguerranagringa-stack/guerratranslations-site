@@ -77,8 +77,8 @@
         backdrop-filter: blur(10px);
         border-bottom: 1px solid var(--line);
       }
-      .topbar-in { display: flex; align-items: center; gap: 18px; padding: 12px 0; flex-wrap: wrap; }
-      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+      .topbar-in { display: flex; align-items: center; gap: 12px 30px; padding: 12px 0; flex-wrap: wrap; }
+      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex: none; }
       .brand-mark {
         width: 44px; height: 44px; border-radius: 50%; flex: none;
         object-fit: cover; display: block; background: #fff;
@@ -94,7 +94,7 @@
         border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
         padding: 3px 8px; border-radius: 999px; white-space: nowrap;
       }
-      .topnav { margin-left: auto; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+      .topnav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-start; flex: 1 1 auto; min-width: 0; }
       .topnav a {
         color: var(--ink-soft); text-decoration: none; font-weight: 600; font-size: 14.5px;
         padding: 8px 10px; border-radius: 8px; display: inline-flex; align-items: center; min-height: 36px;
@@ -437,7 +437,7 @@
       }
       .privacy-note { font-size: 13px; color: var(--muted); margin: 10px 0 0; display: flex; gap: 8px; align-items: flex-start; }
       .privacy-note svg { width: 15px; height: 15px; flex: none; margin-top: 2px; color: var(--green-dark); }
-      .auth-actions { display: flex; gap: 6px; margin-left: 6px; align-items: center; }
+      .auth-actions { display: flex; gap: 6px; margin-left: auto; padding-left: 14px; align-items: center; }
       .auth-actions .btn { white-space: nowrap; }
       @media (max-width: 760px) { .auth-actions .btn-ghost { display: none; } }
       .proto-banner { display: flex; gap: 10px; align-items: flex-start; background: var(--gold-soft); border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); border-radius: 12px; padding: 13px 15px; font-size: 14px; color: var(--ink-soft); margin-bottom: 20px; }
@@ -564,8 +564,6 @@
         <nav class="topnav">
           <a class="navlink" href="#top" data-i18n="navHome">Início</a>
           <a class="navlink" href="#precos" data-i18n="navPrices">Preços</a>
-          <a class="navlink" href="#escritorios" data-i18n="navFirms">Parceiros</a>
-          <a class="navlink" href="#acompanhar" data-i18n="navTrack">Pedidos</a>
           <a class="navlink" href="#seguranca" data-i18n="navSecurity">Segurança</a>
           <a class="navlink" href="#faq" data-i18n="navFaq">Perguntas</a>
           <span class="auth-actions">
@@ -975,21 +973,6 @@
             <div class="step"><span class="num">30%</span><h3 data-i18n="firm7T">Indicação que paga para sempre</h3><p data-i18n="firm7P">Programa de indicação para escritórios, advogados e consultores: 30% de comissão sobre cada pedido concluído do cliente indicado, paga mensalmente por depósito direto, com relatório por caso e painel em tempo real.</p></div>
           </div>
           <div class="guarantee-box" data-i18n-html="packetBox"><strong>Um tradutor por pacote:</strong> o dossiê inteiro da família sai das mãos de um único tradutor, com grafia de nomes, datas e lugares consistente do primeiro ao último documento — a consistência que a Selládo USA vende como diferencial para escritórios, aqui embutida no preço flat.</div>
-        </div>
-      </section>
-
-      <!-- TRACKING DEMO -->
-      <section id="acompanhar" class="alt-band">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2 data-i18n="trackTitle">Acompanhe seu pedido</h2>
-            <p data-i18n="trackSub">Cada pedido gera um código. Faça um orçamento acima e conclua o pedido para ver o acompanhamento funcionando aqui.</p>
-          </div>
-          <div class="panel track-panel" id="trackPanel">
-            <h3><span data-i18n="trackOrder">Pedido</span> <span class="order-code" style="display:inline-block;padding:4px 12px;font-size:15px" id="trackCode">GT-0000</span></h3>
-            <ul class="timeline" id="trackTimeline"></ul>
-          </div>
-          <p id="trackEmpty" style="color:var(--muted);margin:0" data-i18n="trackEmpty">Nenhum pedido nesta sessão ainda.</p>
         </div>
       </section>
 
@@ -1437,9 +1420,8 @@
           <h3 data-i18n="sTitle">Pedido recebido</h3>
           <p class="m-sub" data-i18n="sSub">Pagamento confirmado (simulação do protótipo). Seu código de acompanhamento:</p>
           <div class="order-code" id="successCode">GT-0000</div>
-          <p class="m-sub" style="margin-top:14px" data-i18n="sNote">A tradução já entrou na fila. Você recebe o PDF final — tradução + certificado assinado — até a data prometida, e pode acompanhar o andamento nesta página.</p>
+          <p class="m-sub" style="margin-top:14px" data-i18n="sNote">A tradução já entrou na fila. Você recebe o PDF final — tradução + certificado assinado — até a data prometida, e pode acompanhar o andamento na sua conta.</p>
           <button type="button" class="btn btn-primary" id="successInvoiceBtn" style="width:100%;margin-bottom:8px" data-i18n="invBtn">View / download invoice</button>
-          <button type="button" class="btn btn-navy" id="successTrackBtn" style="width:100%" data-i18n="sTrack">Ver acompanhamento</button>
           <button type="button" class="btn btn-ghost" id="successCloseBtn" style="width:100%;margin-top:8px" data-i18n="mClose">Fechar</button>
         </div>
       </div>
@@ -1711,7 +1693,7 @@
             mPay: "Pagar com Stripe", mCancel: "Voltar", mClose: "Fechar",
             sTitle: "Pedido recebido",
             sSub: "Pagamento confirmado (simulação do protótipo). Seu código de acompanhamento:",
-            sNote: "A tradução já entrou na fila. Você recebe o PDF final — tradução + certificado assinado — até a data prometida, e pode acompanhar o andamento nesta página.",
+            sNote: "A tradução já entrou na fila. Você recebe o PDF final — tradução + certificado assinado — até a data prometida, e pode acompanhar o andamento na sua conta.",
             sTrack: "Ver acompanhamento",
             perPage: "/pág.", pageWord: "pág.", pagesWord: "págs.",
             savings: function (v) { return "Você economiza " + v + " em relação aos US$ 24,95/pág. do centro do mercado (RushTranslate, CertTranslate)."; },
@@ -1952,7 +1934,7 @@
             mPay: "Pay with Stripe", mCancel: "Back", mClose: "Close",
             sTitle: "Order received",
             sSub: "Payment confirmed (prototype simulation). Your tracking code:",
-            sNote: "Your translation is already in the queue. You will receive the final PDF — translation + signed certificate — by the promised date, and you can follow progress on this page.",
+            sNote: "Your translation is already in the queue. You will receive the final PDF — translation + signed certificate — by the promised date, and you can follow progress in your account.",
             sTrack: "View tracking",
             perPage: "/page", pageWord: "page", pagesWord: "pages",
             savings: function (v) { return "You save " + v + " versus the US$ 24.95/page market center (RushTranslate, CertTranslate)."; },
@@ -2193,7 +2175,7 @@
             mPay: "Pagar con Stripe", mCancel: "Volver", mClose: "Cerrar",
             sTitle: "Pedido recibido",
             sSub: "Pago confirmado (simulación del prototipo). Su código de seguimiento:",
-            sNote: "La traducción ya entró en cola. Recibirá el PDF final — traducción + certificado firmado — hasta la fecha prometida, y puede seguir el avance en esta página.",
+            sNote: "La traducción ya entró en cola. Recibirá el PDF final — traducción + certificado firmado — hasta la fecha prometida, y puede seguir el avance en su cuenta.",
             sTrack: "Ver seguimiento",
             perPage: "/pág.", pageWord: "página", pagesWord: "páginas",
             savings: function (v) { return "Usted ahorra " + v + " frente a los US$ 24,95/pág. del centro del mercado (RushTranslate, CertTranslate)."; },
@@ -2255,7 +2237,6 @@
           }
           renderQuote();
           renderFiles();
-          if (lastOrder) renderTracking();
           if (typeof renderVaultInvoices === "function") renderVaultInvoices();
           if (typeof refreshInvoiceDoc === "function") refreshInvoiceDoc();
           if (typeof pRenderFiles === "function") pRenderFiles();
@@ -2540,40 +2521,9 @@
           document.getElementById("successCode").textContent = lastOrder.code;
           document.getElementById("checkoutView").style.display = "none";
           document.getElementById("successView").style.display = "";
-          renderTracking();
           finalizeInvoice(lastOrder);
         });
         document.getElementById("successCloseBtn").addEventListener("click", closeModal);
-        document.getElementById("successTrackBtn").addEventListener("click", function () {
-          closeModal();
-          document.getElementById("acompanhar").scrollIntoView({ behavior: "smooth" });
-        });
-        function renderTracking() {
-          if (!lastOrder) return;
-          document.getElementById("trackEmpty").style.display = "none";
-          document.getElementById("trackPanel").classList.add("show");
-          document.getElementById("trackCode").textContent = lastOrder.code;
-          var steps = [
-            { title: t("tl1T"), sub: t("tl1S") + " · " + new Intl.DateTimeFormat(locale(), { hour: "2-digit", minute: "2-digit", timeZone: "America/New_York" }).format(lastOrder.placedAt), state: "done" },
-            { title: t("tl2T"), sub: t("tl2S"), state: "now" },
-            { title: t("tlDraftT"), sub: t("tlDraftS"), state: "" },
-            { title: t("tl3T"), sub: t("tl3S"), state: "" },
-            { title: t("tl4T"), sub: t("tl4S") + " · " + t("dueBy") + " " + fmtDate(lastOrder.delivery), state: "" }
-          ];
-          var ul = document.getElementById("trackTimeline");
-          ul.innerHTML = "";
-          steps.forEach(function (st) {
-            var li = document.createElement("li");
-            if (st.state) li.className = st.state;
-            var dot = document.createElement("span"); dot.className = "dot"; dot.textContent = st.state === "done" ? "✓" : "•";
-            var box = document.createElement("div");
-            var tt = document.createElement("div"); tt.className = "t-title"; tt.textContent = st.title;
-            var ts = document.createElement("div"); ts.className = "t-sub"; ts.textContent = st.sub;
-            box.appendChild(tt); box.appendChild(ts);
-            li.appendChild(dot); li.appendChild(box);
-            ul.appendChild(li);
-          });
-        }
 
         /* ============ invoice (prototype simulation — generated in-session, nothing saved or charged) ============ */
         var invoiceSeq = 1046;
