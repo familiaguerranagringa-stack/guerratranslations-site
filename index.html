@@ -51,6 +51,12 @@
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
+      /* Anchor targets must clear the sticky header (logo click + menu links) */
+      main[id], section[id], div[id] { scroll-margin-top: 120px; }
+      /* Mid widths: the top bar can wrap to two lines and grows taller */
+      @media (min-width: 761px) and (max-width: 1180px) {
+        main[id], section[id], div[id] { scroll-margin-top: 168px; }
+      }
       body {
         margin: 0;
         background: var(--bg);
@@ -71,7 +77,7 @@
         backdrop-filter: blur(10px);
         border-bottom: 1px solid var(--line);
       }
-      .topbar-in { display: flex; align-items: center; gap: 18px; padding: 12px 0; }
+      .topbar-in { display: flex; align-items: center; gap: 18px; padding: 12px 0; flex-wrap: wrap; }
       .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
       .brand-mark {
         width: 44px; height: 44px; border-radius: 50%; flex: none;
@@ -88,7 +94,7 @@
         border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
         padding: 3px 8px; border-radius: 999px; white-space: nowrap;
       }
-      .topnav { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+      .topnav { margin-left: auto; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
       .topnav a {
         color: var(--ink-soft); text-decoration: none; font-weight: 600; font-size: 14.5px;
         padding: 8px 10px; border-radius: 8px; display: inline-flex; align-items: center; min-height: 36px;
@@ -96,11 +102,11 @@
       .topnav a:hover { background: var(--surface-2); color: var(--ink); }
       .topnav a.navlink { text-transform: uppercase; letter-spacing: 0.03em; }
       .lang-toggle {
-        display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-left: 8px;
+        display: inline-flex; flex: none; flex-shrink: 0; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-left: 8px;
       }
       .lang-toggle button {
         border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 700; font-size: 13px;
-        padding: 6px 12px; cursor: pointer; min-height: 36px;
+        padding: 6px 11px; cursor: pointer; min-height: 36px; flex: none; white-space: nowrap;
       }
       .lang-toggle button[aria-pressed="true"] { background: var(--navy); color: #fff; }
       .btn {
