@@ -444,7 +444,12 @@
       .auth-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
       .auth-card h3 { margin: 0 0 4px; font-size: 18px; }
       .auth-card .hint { color: var(--muted); font-size: 13.5px; margin: 0 0 16px; }
-      .auth-card .field input[type="password"], .auth-card .field input[type="text"], .auth-card .field input[type="email"] { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); min-height: 44px; }
+      .auth-card .field input[type="password"], .auth-card .field input[type="text"], .auth-card .field input[type="email"], .auth-card .field input[type="tel"] { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); min-height: 44px; }
+      .type-toggle { margin-bottom: 16px; }
+      .ref-box { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: flex-end; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+      .ref-box .ref-label { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+      .ref-box .order-code { display: inline-block; padding: 6px 12px; font-size: 15px; }
+      .ref-link { font-family: "IBM Plex Mono", monospace; font-size: 13.5px; word-break: break-all; }
       .strength { margin-top: 8px; }
       .strength-track { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--line); }
       .strength-fill { height: 100%; width: 0%; background: var(--danger); border-radius: 999px; transition: width .2s ease, background .2s ease; }
@@ -573,7 +578,7 @@
         <div class="wrap hero-grid">
           <div>
             <h1 data-i18n-html="heroTitle">Tradução certificada de documentos em português e espanhol, <em>no prazo do seu processo</em></h1>
-            <p class="lede" data-i18n="heroLede">Especialistas em traduções para o USCIS: do português brasileiro e do espanhol para o inglês — e também do inglês para o português e o espanhol. Certidões, antecedentes criminais, holerites, extratos de FGTS, declarações de imposto de renda e dossiês completos para processos de imigração — traduzidos, revisados e assinados por tradutor humano, com a data de entrega confirmada antes do pagamento.</p>
+            <p class="lede" data-i18n="heroLede">Especialistas em traduções para o USCIS: do português brasileiro e do espanhol para o inglês — e também do inglês para o português e o espanhol. Certidões, antecedentes criminais, holerites, extratos de FGTS, declarações de imposto de renda e dossiês completos para processos de imigração — traduzidos, revisados e assinados por tradutor humano. Preço e data de entrega você sabe antes de pagar; a tradução começa assim que o pagamento é confirmado.</p>
             <div class="hero-ctas">
               <a class="btn btn-primary" href="#orcamento" data-i18n="heroCta1">Orçamento instantâneo</a>
               <button type="button" class="btn wa-btn" id="waHeroBtn" data-i18n="heroCtaWa">Pedir orçamento pelo WhatsApp</button>
@@ -1047,9 +1052,28 @@
                 <h3 data-i18n="signupTitle">Create your secure account</h3>
                 <p class="hint" data-i18n="signupSub">Your account is your vault: documents and translations stay linked to you, protected by your password and two-step verification.</p>
                 <p class="auth-msg" id="signupMsg" role="alert"></p>
-                <div class="field">
+                <span class="field-label" style="margin-top:0" data-i18n="acctTypeLabel">Account type</span>
+                <div class="auth-tabs type-toggle" role="group" aria-label="Account type">
+                  <button type="button" data-acct-type="client" aria-pressed="true" data-i18n="acctClient">Client</button>
+                  <button type="button" data-acct-type="partner" aria-pressed="false" data-i18n="acctPartner">Partner (law firm)</button>
+                </div>
+                <div class="field" id="clientNameField">
                   <label for="signupName" data-i18n="signupName">Full name (as in passport)</label>
                   <input type="text" id="signupName" autocomplete="name" />
+                </div>
+                <div id="partnerFields" style="display:none">
+                  <div class="field">
+                    <label for="signupFirm" data-i18n="firmName">Firm / office name</label>
+                    <input type="text" id="signupFirm" autocomplete="organization" />
+                  </div>
+                  <div class="field">
+                    <label for="signupResp" data-i18n="respName">Name of the person in charge</label>
+                    <input type="text" id="signupResp" autocomplete="name" />
+                  </div>
+                  <div class="field">
+                    <label for="signupWhats" data-i18n="firmWhats">Firm WhatsApp</label>
+                    <input type="tel" id="signupWhats" autocomplete="tel" placeholder="+1 555 000 0000" />
+                  </div>
                 </div>
                 <div class="field">
                   <label for="signupEmail" data-i18n="signupEmail">E-mail</label>
@@ -1128,6 +1152,42 @@
                 </div>
                 <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-i18n="uploadPrivacyNote">Data protection: send sensitive documents only through your account, over an encrypted connection. We never ask for documents by open e-mail or WhatsApp.</span></p>
                 <button type="button" class="btn btn-ghost" id="signOutBtn" style="margin-top:16px" data-i18n="signOutBtn">Sign out (demo)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PARTNER VIEW -->
+          <div id="viewPartner" style="display:none">
+            <div class="panel" style="padding:24px">
+              <p class="auth-msg" id="partnerLockedMsg" role="note"></p>
+              <div id="partnerContent" style="display:none">
+                <h3 style="margin:0 0 4px"><span data-i18n="partnerAreaTitle">Partner area</span> · <span id="partnerWelcome" style="color:var(--muted);font-weight:600;font-size:14.5px"></span></h3>
+                <p class="hint" data-i18n="partnerAreaSub">Refer clients with your code or link: every completed order they place is credited to your firm automatically.</p>
+                <p class="privacy-note" style="margin-bottom:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="partnerDemoNote">Demonstration data — the referrals and amounts below are fictitious, shown only so you can see how your partner statement will look. Nothing here is a real referral.</span></p>
+                <span class="field-label" data-i18n="refSection">Your referral code &amp; link</span>
+                <div class="ref-box">
+                  <div><span class="ref-label" data-i18n="refCodeLabel">Code</span><span class="order-code" id="partnerCode">GT-PARCEIRO-0000</span></div>
+                  <div style="flex:1;min-width:220px"><span class="ref-label" data-i18n="refLinkLabel">Link</span><span class="ref-link" id="partnerLink">guerratranslations.com/?ref=GT-PARCEIRO-0000</span></div>
+                </div>
+                <span class="field-label" data-i18n="commSection">Your commission</span>
+                <p style="margin:0" data-i18n="partnerCommText">You earn a 30% commission on every completed order from clients you refer — paid monthly by direct deposit, with a per-case statement.</p>
+                <span class="field-label" data-i18n="stmtSection">Referrals &amp; statement</span>
+                <div class="vault-list" style="margin-top:0">
+                  <div class="vault-item">
+                    <div class="v-main"><div class="v-name">GT-DEMO-P1 <span class="demo-tag">DEMO</span></div><div class="v-meta" data-i18n="refMeta1">54 pages · Order US$ 915.30 · Commission US$ 274.59</div></div>
+                    <span class="status-pill st-delivered" data-i18n="stPaid">Paid</span>
+                  </div>
+                  <div class="vault-item">
+                    <div class="v-main"><div class="v-name">GT-DEMO-P2 <span class="demo-tag">DEMO</span></div><div class="v-meta" data-i18n="refMeta2">12 pages · Order US$ 203.40 · Commission US$ 61.02</div></div>
+                    <span class="status-pill st-delivered" data-i18n="stPaid">Paid</span>
+                  </div>
+                  <div class="vault-item">
+                    <div class="v-main"><div class="v-name">GT-DEMO-P3 <span class="demo-tag">DEMO</span></div><div class="v-meta" data-i18n="refMeta3">8 pages · Order US$ 135.60 · Commission US$ 40.68</div></div>
+                    <span class="status-pill st-review" data-i18n="stPending">Pending</span>
+                  </div>
+                </div>
+                <p style="margin:14px 0 0;font-weight:700" data-i18n="stmtTotal">Paid so far: US$ 335.61 · Pending: US$ 40.68 (demo figures)</p>
+                <button type="button" class="btn btn-ghost" id="signOutBtn2" style="margin-top:16px" data-i18n="signOutBtn">Sign out (demo)</button>
               </div>
             </div>
           </div>
@@ -1311,6 +1371,15 @@
             strengthLabel: "Força da senha:", strengthHint: "Use 12+ caracteres com maiúsculas e minúsculas, um número e um símbolo.", strengthWeak: "Fraca", strengthFair: "Razoável", strengthGood: "Boa", strengthStrong: "Forte",
             signupSideT: "Por que a conta protege você", signupSideP: "Documentos de imigração têm número de passaporte, certidões e renda. Mandar solto por e-mail espalha cópias por todo lado. Sua conta mantém uma cópia protegida, sob o seu controle.",
             signupSide1: "Conexão criptografada e armazenamento criptografado", signupSide2: "Senha + verificação em duas etapas em toda entrada", signupSide3: "Baixe sua tradução + certificado sempre que precisar de novo",
+            acctTypeLabel: "Tipo de conta", acctClient: "Cliente", acctPartner: "Parceiro (escritório)",
+            firmName: "Nome do escritório", respName: "Nome do responsável", firmWhats: "WhatsApp do escritório",
+            msgPartnerErr: "Preencha o nome do escritório, o responsável e o WhatsApp do escritório, além de um e-mail válido.", msgPartnerOk: "Conta de parceiro criada (demonstração). Bem-vindo à área do parceiro — nada foi salvo.",
+            partnerAreaTitle: "Área do parceiro", partnerAreaSub: "Indique clientes com seu código ou link: cada pedido concluído deles é creditado ao seu escritório automaticamente.",
+            partnerDemoNote: "Dados de demonstração — as indicações e os valores abaixo são fictícios, mostrados só para você ver como o extrato do parceiro vai ficar. Nada aqui é uma indicação real.",
+            refSection: "Seu código e link de indicação", refCodeLabel: "Código", refLinkLabel: "Link", copyRefBtn: "Copiar link", refCopied: "Link de indicação copiado (demonstração).",
+            commSection: "Sua comissão", partnerCommText: "Você recebe 30% de comissão sobre cada pedido concluído dos seus clientes indicados — pagamento mensal por depósito direto, com relatório por caso.",
+            stmtSection: "Indicações e extrato", refMeta1: "54 páginas · Pedido de US$ 915,30 · Comissão de US$ 274,59", refMeta2: "12 páginas · Pedido de US$ 203,40 · Comissão de US$ 61,02", refMeta3: "8 páginas · Pedido de US$ 135,60 · Comissão de US$ 40,68",
+            stPaid: "Pago", stPending: "Pendente", stmtTotal: "Pago até agora: US$ 335,61 · Pendente: US$ 40,68 (valores de demonstração)",
             docsTitle: "Meus documentos", docsSub: "Tudo do seu caso num cofre só: originais que você enviou e traduções entregues, com status por documento. Arquivos entregues incluem a tradução + o Certificate of Accuracy assinado num PDF só.",
             docsDemoNote: "Dados de demonstração — todos os nomes e arquivos abaixo são fictícios, mostrados só para você ver como o seu cofre vai ficar. Nada aqui é documento de cliente real.",
             docsUploadTitle: "Enviar um novo documento", vaultDzTitle: "Arraste um arquivo aqui ou toque para escolher", vaultDzSub: "Upload seguro dentro da sua conta — PDF ou foto. Neste protótipo, o arquivo só entra na lista abaixo; nada sai do seu aparelho.",
@@ -1329,7 +1398,7 @@
             msgSignupErr: "Preencha seu nome e um e-mail válido e defina sua senha abaixo.", msgPassMismatch: "As duas senhas não coincidem. Digite a mesma senha nos dois campos.", msgPassWeak: "Essa senha é fraca demais. Use 12+ caracteres misturando maiúsculas e minúsculas, um número e um símbolo.", msgSignupOk: "Conta criada (demonstração). Bem-vindo ao seu cofre — nada foi salvo.",
             msgLocked: "Entre ou crie uma conta (demonstração, acima) para abrir seu cofre de documentos. Neste protótipo, qualquer e-mail, senha e código de 6 dígitos funcionam.", downloadDemo: "Protótipo: no site publicado, isto baixa o PDF da sua tradução + certificado assinado.", vaultAdded: "Adicionado à lista do seu cofre (demonstração — o arquivo nunca saiu do seu aparelho).", signedOut: "Você saiu (demonstração).", welcomePrefix: "Conectado como",
             heroTitle: "Tradução certificada de documentos em português e espanhol, <em>no prazo do seu processo</em>",
-            heroLede: "Especialistas em traduções para o USCIS: do português brasileiro e do espanhol para o inglês — e também do inglês para o português e o espanhol. Certidões, antecedentes criminais, holerites, extratos de FGTS, declarações de imposto de renda e dossiês completos para processos de imigração — traduzidos, revisados e assinados por tradutor humano, com a data de entrega confirmada antes do pagamento.",
+            heroLede: "Especialistas em traduções para o USCIS: do português brasileiro e do espanhol para o inglês — e também do inglês para o português e o espanhol. Certidões, antecedentes criminais, holerites, extratos de FGTS, declarações de imposto de renda e dossiês completos para processos de imigração — traduzidos, revisados e assinados por tradutor humano. Preço e data de entrega você sabe antes de pagar; a tradução começa assim que o pagamento é confirmado.",
             heroCta1: "Orçamento instantâneo", heroCtaWa: "Pedir orçamento pelo WhatsApp", heroCta2: "Sou um escritório",
             trust1: "Certificado conforme 8 CFR 103.2(b)(3)", trust2: "Revisão humana em 100% das páginas", trust4: "Você aprova o rascunho antes da certificação", trust3: "Correção gratuita se o USCIS questionar",
             heroCaption: "Tradução certificada por um valor fixo de US$ 16,95 por página — sem contagem de palavras e sem surpresas. Entrega padrão em 12–24 horas; dossiês com mais de 50 páginas em 24–48 horas.",
@@ -1537,6 +1606,15 @@
             strengthLabel: "Password strength:", strengthHint: "Use 12+ characters with upper and lower case, a number and a symbol.", strengthWeak: "Weak", strengthFair: "Fair", strengthGood: "Good", strengthStrong: "Strong",
             signupSideT: "Why an account protects you", signupSideP: "Immigration documents carry passport numbers, birth records and income. Sending them loose by e-mail leaves copies everywhere. Your account keeps one protected copy, under your control.",
             signupSide1: "Encrypted connection and encrypted storage", signupSide2: "Password + two-step verification on every sign-in", signupSide3: "Download your translation + certificate whenever you need it again",
+            acctTypeLabel: "Account type", acctClient: "Client", acctPartner: "Partner (law firm)",
+            firmName: "Firm / office name", respName: "Name of the person in charge", firmWhats: "Firm WhatsApp",
+            msgPartnerErr: "Fill in the firm name, the person in charge and the firm WhatsApp, plus a valid e-mail.", msgPartnerOk: "Partner account created (demo). Welcome to your partner area — nothing was saved.",
+            partnerAreaTitle: "Partner area", partnerAreaSub: "Refer clients with your code or link: every completed order they place is credited to your firm automatically.",
+            partnerDemoNote: "Demonstration data — the referrals and amounts below are fictitious, shown only so you can see how your partner statement will look. Nothing here is a real referral.",
+            refSection: "Your referral code & link", refCodeLabel: "Code", refLinkLabel: "Link", copyRefBtn: "Copy link", refCopied: "Referral link copied (demo).",
+            commSection: "Your commission", partnerCommText: "You earn a 30% commission on every completed order from clients you refer — paid monthly by direct deposit, with a per-case statement.",
+            stmtSection: "Referrals & statement", refMeta1: "54 pages · Order US$ 915.30 · Commission US$ 274.59", refMeta2: "12 pages · Order US$ 203.40 · Commission US$ 61.02", refMeta3: "8 pages · Order US$ 135.60 · Commission US$ 40.68",
+            stPaid: "Paid", stPending: "Pending", stmtTotal: "Paid so far: US$ 335.61 · Pending: US$ 40.68 (demo figures)",
             docsTitle: "My documents", docsSub: "Everything for your case in one vault: originals you sent and translations delivered, with status per document. Delivered files include the translation + signed Certificate of Accuracy in one PDF.",
             docsDemoNote: "Demonstration data — every name and file below is fictitious, shown only so you can see how your vault will look. Nothing here is a real client document.",
             docsUploadTitle: "Send a new document", vaultDzTitle: "Drag a file here or tap to choose", vaultDzSub: "Secure upload inside your account — PDF or photo. In this prototype the file is only listed below; nothing leaves your device.",
@@ -1555,7 +1633,7 @@
             msgSignupErr: "Fill in your name and a valid e-mail, then set your password below.", msgPassMismatch: "The two passwords do not match. Type the same password in both fields.", msgPassWeak: "That password is too weak. Use 12+ characters mixing upper and lower case, a number and a symbol.", msgSignupOk: "Account created (demo). Welcome to your vault — nothing was saved.",
             msgLocked: "Sign in or create an account (demo, above) to open your document vault. In this prototype any e-mail, password and 6-digit code work.", downloadDemo: "Prototype: on the live site this downloads your translation + signed certificate PDF.", vaultAdded: "Added to your vault list (demo — the file never left your device).", signedOut: "Signed out (demo).", welcomePrefix: "Signed in as",
             heroTitle: "Certified translation of Portuguese and Spanish documents, <em>in time for your deadline</em>",
-            heroLede: "Specialists in translations for USCIS: from Brazilian Portuguese and Spanish into English — and also from English into Portuguese and Spanish. Certificates, criminal background checks, pay stubs, FGTS statements, income tax returns and complete dossiers for immigration processes — translated, reviewed and signed by a human translator, with your delivery date confirmed before payment.",
+            heroLede: "Specialists in translations for USCIS: from Brazilian Portuguese and Spanish into English — and also from English into Portuguese and Spanish. Certificates, criminal background checks, pay stubs, FGTS statements, income tax returns and complete dossiers for immigration processes — translated, reviewed and signed by a human translator. You see the price and the delivery date before you pay; translation starts as soon as payment is confirmed.",
             heroCta1: "Instant quote", heroCtaWa: "Get a quote on WhatsApp", heroCta2: "I represent a firm",
             trust1: "Certificate compliant with 8 CFR 103.2(b)(3)", trust2: "Human review on 100% of pages", trust4: "You approve the draft before certification", trust3: "Free correction if USCIS questions anything",
             heroCaption: "Certified translation at a flat US$ 16.95 per page — no word counts, no surprises. Standard delivery in 12–24 hours; dossiers of 50+ pages in 24–48 hours.",
@@ -1763,6 +1841,15 @@
             strengthLabel: "Fuerza de la contraseña:", strengthHint: "Use 12+ caracteres con mayúsculas y minúsculas, un número y un símbolo.", strengthWeak: "Débil", strengthFair: "Regular", strengthGood: "Buena", strengthStrong: "Fuerte",
             signupSideT: "Por qué una cuenta lo protege", signupSideP: "Los documentos de inmigración llevan números de pasaporte, actas e ingresos. Enviarlos sueltos por correo deja copias por todas partes. Su cuenta mantiene una copia protegida, bajo su control.",
             signupSide1: "Conexión cifrada y almacenamiento cifrado", signupSide2: "Contraseña + verificación en dos pasos en cada inicio", signupSide3: "Descargue su traducción + certificado siempre que lo necesite de nuevo",
+            acctTypeLabel: "Tipo de cuenta", acctClient: "Cliente", acctPartner: "Socio (despacho)",
+            firmName: "Nombre del despacho", respName: "Nombre del responsable", firmWhats: "WhatsApp del despacho",
+            msgPartnerErr: "Complete el nombre del despacho, el responsable y el WhatsApp del despacho, además de un correo válido.", msgPartnerOk: "Cuenta de socio creada (demo). Bienvenido a su área de socio — no se guardó nada.",
+            partnerAreaTitle: "Área del socio", partnerAreaSub: "Refiera clientes con su código o enlace: cada pedido completado de ellos se acredita a su despacho automáticamente.",
+            partnerDemoNote: "Datos de demostración — las referencias y los importes de abajo son ficticios, mostrados solo para que vea cómo se verá su estado de cuenta de socio. Nada aquí es una referencia real.",
+            refSection: "Su código y enlace de referencia", refCodeLabel: "Código", refLinkLabel: "Enlace", copyRefBtn: "Copiar enlace", refCopied: "Enlace de referencia copiado (demo).",
+            commSection: "Su comisión", partnerCommText: "Usted recibe un 30% de comisión sobre cada pedido completado de los clientes que refiera — pago mensualmente por depósito directo, con informe por caso.",
+            stmtSection: "Referencias y estado de cuenta", refMeta1: "54 páginas · Pedido de US$ 915,30 · Comisión de US$ 274,59", refMeta2: "12 páginas · Pedido de US$ 203,40 · Comisión de US$ 61,02", refMeta3: "8 páginas · Pedido de US$ 135,60 · Comisión de US$ 40,68",
+            stPaid: "Pagado", stPending: "Pendiente", stmtTotal: "Pagado hasta ahora: US$ 335,61 · Pendiente: US$ 40,68 (cifras de demostración)",
             docsTitle: "Mis documentos", docsSub: "Todo lo de su caso en una sola bóveda: originales que envió y traducciones entregadas, con estado por documento. Los archivos entregados incluyen la traducción + el Certificate of Accuracy firmado en un solo PDF.",
             docsDemoNote: "Datos de demostración — todos los nombres y archivos de abajo son ficticios, mostrados solo para que vea cómo se verá su bóveda. Nada aquí es un documento real de un cliente.",
             docsUploadTitle: "Enviar un documento nuevo", vaultDzTitle: "Arrastre un archivo aquí o toque para elegir", vaultDzSub: "Carga segura dentro de su cuenta — PDF o foto. En este prototipo, el archivo solo se agrega a la lista de abajo; nada sale de su dispositivo.",
@@ -1781,7 +1868,7 @@
             msgSignupErr: "Complete su nombre y un correo válido y defina su contraseña abajo.", msgPassMismatch: "Las dos contraseñas no coinciden. Escriba la misma contraseña en ambos campos.", msgPassWeak: "Esa contraseña es demasiado débil. Use 12+ caracteres mezclando mayúsculas y minúsculas, un número y un símbolo.", msgSignupOk: "Cuenta creada (demo). Bienvenido a su bóveda — no se guardó nada.",
             msgLocked: "Inicie sesión o cree una cuenta (demo, arriba) para abrir su bóveda de documentos. En este prototipo, cualquier correo, contraseña y código de 6 dígitos funcionan.", downloadDemo: "Prototipo: en el sitio publicado, esto descarga el PDF de su traducción + certificado firmado.", vaultAdded: "Agregado a la lista de su bóveda (demo — el archivo nunca salió de su dispositivo).", signedOut: "Sesión cerrada (demo).", welcomePrefix: "Conectado como",
             heroTitle: "Traducción certificada de documentos en portugués, español e inglés, <em>a tiempo para su plazo</em>",
-            heroLede: "Especialistas en traducciones para USCIS: del portugués brasileño y del español al inglés — y también del inglés al portugués y al español. Certificados, antecedentes penales, recibos de sueldo, extractos de FGTS, declaraciones de impuestos y expedientes completos para procesos de inmigración — traducidos, revisados y firmados por un traductor humano, con la fecha de entrega confirmada antes del pago.",
+            heroLede: "Especialistas en traducciones para USCIS: del portugués brasileño y del español al inglés — y también del inglés al portugués y al español. Certificados, antecedentes penales, recibos de sueldo, extractos de FGTS, declaraciones de impuestos y expedientes completos para procesos de inmigración — traducidos, revisados y firmados por un traductor humano. El precio y la fecha de entrega los conoce antes de pagar; la traducción comienza en cuanto se confirma el pago.",
             heroCta1: "Cotización instantánea", heroCtaWa: "Pedir cotización por WhatsApp", heroCta2: "Soy un bufete",
             trust1: "Certificado conforme a 8 CFR 103.2(b)(3)", trust2: "Revisión humana en el 100% de las páginas", trust4: "Usted aprueba el borrador antes de la certificación", trust3: "Corrección gratuita si USCIS cuestiona algo",
             heroCaption: "Traducción certificada a un precio fijo de US$ 16.95 por página — sin conteo de palabras y sin sorpresas. Entrega estándar en 12–24 horas; expedientes de más de 50 páginas en 24–48 horas.",
@@ -2502,23 +2589,49 @@
         /* ============ client area (prototype simulation — in-memory only, nothing saved) ============ */
         var demoLoggedIn = false;
         var demoUserLabel = "";
-        var authViews = { login: document.getElementById("viewLogin"), signup: document.getElementById("viewSignup"), docs: document.getElementById("viewDocs") };
+        var demoAccountType = "client";
+        var demoPartnerCode = "";
+        var authViews = { login: document.getElementById("viewLogin"), signup: document.getElementById("viewSignup"), docs: document.getElementById("viewDocs"), partner: document.getElementById("viewPartner") };
+        function isPartner() { return demoAccountType === "partner"; }
         function refreshDocsState() {
           var locked = document.getElementById("docsLockedMsg");
           var content = document.getElementById("docsContent");
-          if (!locked || !content) return;
-          if (demoLoggedIn) {
-            locked.className = "auth-msg"; locked.style.display = "none"; locked.textContent = "";
-            content.style.display = "";
-            document.getElementById("docsWelcome").textContent = demoUserLabel ? (t("welcomePrefix") + " " + demoUserLabel) : "";
-          } else {
-            content.style.display = "none";
-            locked.className = "auth-msg err"; locked.style.display = "block"; locked.textContent = t("msgLocked");
+          var tabBtn = document.querySelector('[data-auth-tab="docs"]');
+          if (tabBtn) tabBtn.textContent = isPartner() ? t("partnerAreaTitle") : t("tabDocs");
+          if (locked && content) {
+            if (demoLoggedIn) {
+              locked.className = "auth-msg"; locked.style.display = "none"; locked.textContent = "";
+              content.style.display = "";
+              document.getElementById("docsWelcome").textContent = demoUserLabel ? (t("welcomePrefix") + " " + demoUserLabel) : "";
+            } else {
+              content.style.display = "none";
+              locked.className = "auth-msg err"; locked.style.display = "block"; locked.textContent = t("msgLocked");
+            }
+          }
+          var pLocked = document.getElementById("partnerLockedMsg");
+          var pContent = document.getElementById("partnerContent");
+          if (pLocked && pContent) {
+            if (demoLoggedIn && isPartner()) {
+              pLocked.className = "auth-msg"; pLocked.style.display = "none"; pLocked.textContent = "";
+              pContent.style.display = "";
+              document.getElementById("partnerWelcome").textContent = demoUserLabel ? (t("welcomePrefix") + " " + demoUserLabel) : "";
+              if (demoPartnerCode) {
+                document.getElementById("partnerCode").textContent = demoPartnerCode;
+                document.getElementById("partnerLink").textContent = "guerratranslations.com/?ref=" + demoPartnerCode;
+              }
+            } else {
+              pContent.style.display = "none";
+              pLocked.className = "auth-msg err"; pLocked.style.display = "block"; pLocked.textContent = t("msgLocked");
+            }
           }
         }
         function setAuthView(name) {
-          Object.keys(authViews).forEach(function (k) { if (authViews[k]) authViews[k].style.display = k === name ? "" : "none"; });
-          document.querySelectorAll("[data-auth-tab]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-auth-tab") === name ? "true" : "false"); });
+          var target = (name === "docs" && isPartner()) ? "partner" : name;
+          Object.keys(authViews).forEach(function (k) { if (authViews[k]) authViews[k].style.display = k === target ? "" : "none"; });
+          document.querySelectorAll("[data-auth-tab]").forEach(function (b) {
+            var bn = b.getAttribute("data-auth-tab");
+            b.setAttribute("aria-pressed", (bn === target || (target === "partner" && bn === "docs")) ? "true" : "false");
+          });
           if (name === "docs") refreshDocsState();
         }
         document.querySelectorAll("[data-auth-tab]").forEach(function (b) {
@@ -2567,15 +2680,41 @@
           return sc;
         }
         document.getElementById("signupPass").addEventListener("input", renderStrength);
+        var signupType = "client";
+        function setSignupType(type) {
+          signupType = type;
+          document.querySelectorAll("[data-acct-type]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-acct-type") === type ? "true" : "false"); });
+          var pf = document.getElementById("partnerFields");
+          if (pf) pf.style.display = type === "partner" ? "" : "none";
+          var cn = document.getElementById("clientNameField");
+          if (cn) cn.style.display = type === "partner" ? "none" : "";
+        }
+        document.querySelectorAll("[data-acct-type]").forEach(function (b) {
+          b.addEventListener("click", function () { setSignupType(b.getAttribute("data-acct-type")); });
+        });
         document.getElementById("signupBtn").addEventListener("click", function () {
-          var name = document.getElementById("signupName").value.trim();
           var email = document.getElementById("signupEmail").value.trim();
           var p1 = document.getElementById("signupPass").value;
           var p2 = document.getElementById("signupPass2").value;
+          if (signupType === "partner") {
+            var firm = document.getElementById("signupFirm").value.trim();
+            var resp = document.getElementById("signupResp").value.trim();
+            var whats = document.getElementById("signupWhats").value.trim();
+            if (!firm || !resp || !whats || !validEmail(email)) { setMsg("signupMsg", t("msgPartnerErr"), false); return; }
+            if (p1 !== p2) { setMsg("signupMsg", t("msgPassMismatch"), false); return; }
+            if (passScore(p1) < 3) { setMsg("signupMsg", t("msgPassWeak"), false); return; }
+            demoLoggedIn = true; demoAccountType = "partner"; demoUserLabel = firm;
+            if (!demoPartnerCode) demoPartnerCode = "GT-PARCEIRO-" + (1000 + Math.floor(Math.random() * 9000));
+            setMsg("signupMsg", t("msgPartnerOk"), true);
+            showToast(t("msgPartnerOk"));
+            setAuthView("docs");
+            return;
+          }
+          var name = document.getElementById("signupName").value.trim();
           if (!name || !validEmail(email)) { setMsg("signupMsg", t("msgSignupErr"), false); return; }
           if (p1 !== p2) { setMsg("signupMsg", t("msgPassMismatch"), false); return; }
           if (passScore(p1) < 3) { setMsg("signupMsg", t("msgPassWeak"), false); return; }
-          demoLoggedIn = true; demoUserLabel = name;
+          demoLoggedIn = true; demoAccountType = "client"; demoUserLabel = name;
           setMsg("signupMsg", t("msgSignupOk"), true);
           showToast(t("msgSignupOk"));
           setAuthView("docs");
@@ -2584,6 +2723,12 @@
           b.addEventListener("click", function () { showToast(t("downloadDemo")); });
         });
         document.getElementById("signOutBtn").addEventListener("click", function () {
+          demoLoggedIn = false; demoUserLabel = "";
+          showToast(t("signedOut"));
+          setAuthView("login");
+        });
+        var signOut2 = document.getElementById("signOutBtn2");
+        if (signOut2) signOut2.addEventListener("click", function () {
           demoLoggedIn = false; demoUserLabel = "";
           showToast(t("signedOut"));
           setAuthView("login");
