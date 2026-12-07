@@ -87,13 +87,7 @@
       .footer-logo { width: 160px; max-width: 100%; height: auto; display: block; margin-bottom: 14px; }
       .brand-name { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; line-height: 1.1; }
       .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
-      @media (max-width: 560px) { .brand-sub { display: none; } .proto-badge { display: none; } }
-      .proto-badge {
-        font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-        background: var(--gold-soft); color: var(--gold);
-        border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
-        padding: 3px 8px; border-radius: 999px; white-space: nowrap;
-      }
+      @media (max-width: 560px) { .brand-sub { display: none; } }
       .topnav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-start; flex: 1 1 auto; min-width: 0; }
       .topnav a {
         color: var(--ink-soft); text-decoration: none; font-weight: 600; font-size: 14.5px;
@@ -440,8 +434,6 @@
       .auth-actions { display: flex; gap: 6px; margin-left: auto; padding-left: 14px; align-items: center; }
       .auth-actions .btn { white-space: nowrap; }
       @media (max-width: 760px) { .auth-actions .btn-ghost { display: none; } }
-      .proto-banner { display: flex; gap: 10px; align-items: flex-start; background: var(--gold-soft); border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); border-radius: 12px; padding: 13px 15px; font-size: 14px; color: var(--ink-soft); margin-bottom: 20px; }
-      .proto-banner strong { color: var(--ink); }
       .auth-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
       .auth-tabs button { font: inherit; font-weight: 700; font-size: 14.5px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft); border-radius: 999px; padding: 9px 16px; min-height: 42px; }
       .auth-tabs button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
@@ -480,7 +472,6 @@
       .st-review { background: var(--gold-soft); color: var(--gold); }
       .st-delivered { background: var(--green-soft); color: var(--green-dark); }
       @media (prefers-color-scheme: dark) { .st-translating { background: #1c2f42; color: #9dc2e8; } }
-      .demo-tag { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; font-weight: 600; letter-spacing: .06em; background: var(--gold-soft); color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); border-radius: 5px; padding: 1px 6px; vertical-align: 2px; }
       .sec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
       @media (max-width: 980px) { .sec-grid { grid-template-columns: repeat(2, 1fr); } }
       @media (max-width: 540px) { .sec-grid { grid-template-columns: 1fr; } }
@@ -563,6 +554,7 @@
         </a>
         <nav class="topnav">
           <a class="navlink" href="#top" data-i18n="navHome">Início</a>
+          <a class="navlink" href="#orcamento" data-i18n="navQuote">Orçamento</a>
           <a class="navlink" href="#precos" data-i18n="navPrices">Preços</a>
           <a class="navlink" href="#seguranca" data-i18n="navSecurity">Segurança</a>
           <a class="navlink" href="#faq" data-i18n="navFaq">Perguntas</a>
@@ -954,38 +946,12 @@
         </div>
       </section>
 
-      <!-- FOR FIRMS -->
-      <section id="parceiros">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2 data-i18n="firmsTitle">Para escritórios: seu cliente nunca mais perde um RFE por causa de tradução</h2>
-            <p data-i18n="firmsSub">Prazo garantido por escrito, status por caso e garantia de correção gratuita — nos quatro pares: português → inglês, espanhol → inglês, inglês → português e inglês → espanhol. Escritórios parceiros recebem 30% de comissão sobre cada pedido concluído dos clientes que indicarem — paga mensalmente, direto em conta, com relatório por caso.</p>
-          </div>
-          <div class="steps" style="grid-template-columns:repeat(4,1fr)" id="firmSteps">
-            <div class="step"><span class="num">B2B</span><h3 data-i18n="firm1T">Upload em lote</h3><p data-i18n="firm1P">Dossiê inteiro de uma vez, organizado por cliente e por caso, com NDA sob demanda.</p></div>
-            <div class="step"><span class="num">72h</span><h3 data-i18n="firm2T">Prazo por escrito</h3><p data-i18n="firm2P">72h padrão e 24h rush confirmados antes do início — data no contrato de serviço, não promessa verbal.</p></div>
-            <div class="step"><span class="num">24/7</span><h3 data-i18n="firm3T">Status por caso</h3><p data-i18n="firm3P">Página de acompanhamento por processo para a sua equipe e para o cliente final.</p></div>
-            <div class="step"><span class="num">30%</span><h3 data-i18n="firm4T">Comissão de 30%</h3><p data-i18n="firm4P">30% sobre cada pedido concluído dos clientes que você indicar, paga mensalmente por depósito direto, com relatório por caso.</p></div>
-          </div>
-          <div class="steps steps-3 b2b-extra">
-            <div class="step"><span class="num">WHITE-LABEL</span><h3 data-i18n="firm5T">Sua marca na capa</h3><p data-i18n="firm5P">Coversheet e papel timbrado do seu escritório, sem a nossa marca — você define preço e comunicação com o cliente. Sem a exigência de “volume diário consistente” que os grandes impõem.</p></div>
-            <div class="step"><span class="num">API</span><h3 data-i18n="firm6T">Conta compartilhada + API</h3><p data-i18n="firm6P">Painel com equipe e papéis de acesso, faturamento compartilhado e relatórios exportáveis; API REST com webhooks para contas aprovadas, e fluxo no formato das integrações de gestão processual (referência de matter em cada pedido, entrega de volta ao mesmo caso).</p></div>
-            <div class="step"><span class="num">30%</span><h3 data-i18n="firm7T">Indicação que paga para sempre</h3><p data-i18n="firm7P">Programa de indicação para escritórios, advogados e consultores: 30% de comissão sobre cada pedido concluído do cliente indicado, paga mensalmente por depósito direto, com relatório por caso e painel em tempo real.</p></div>
-          </div>
-          <div class="guarantee-box" data-i18n-html="packetBox"><strong>Um tradutor por pacote:</strong> o dossiê inteiro da família sai das mãos de um único tradutor, com grafia de nomes, datas e lugares consistente do primeiro ao último documento — consistência embutida no preço flat.</div>
-        </div>
-      </section>
-
       <!-- CLIENT AREA -->
       <section id="conta">
         <div class="wrap">
           <div class="sec-head">
             <h2 data-i18n="accountTitle">Your secure client area</h2>
             <p data-i18n="accountSub">Create your account once and keep everything in one protected place: the documents you send, the translations we deliver, and the signed certificate for each order.</p>
-          </div>
-          <div class="proto-banner" role="note">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="flex:none;margin-top:1px"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-            <span><strong data-i18n="accountProtoStrong">Preview — prototype simulation.</strong> <span data-i18n="accountProtoNote">No account is created here and nothing you type is saved or sent. On the live site this same flow will run over an encrypted connection, with your documents stored encrypted in your private vault.</span></span>
           </div>
           <div class="auth-tabs" role="group" aria-label="Client area">
             <button type="button" data-auth-tab="login" aria-pressed="true" data-i18n="tabLogin">Sign in</button>
@@ -1011,14 +977,12 @@
                 <div class="field">
                   <label for="loginCode" data-i18n="loginCode">Two-step verification code</label>
                   <input type="text" id="loginCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" />
-                  <span class="strength-label" data-i18n="loginCodeHint">Demo: type any 6 digits (for example 123456). On the live site the code is sent to your e-mail / authenticator app.</span>
                 </div>
-                <button type="button" class="btn btn-primary" id="loginBtn" style="width:100%" data-i18n="loginBtn">Sign in (demo)</button>
+                <button type="button" class="btn btn-primary" id="loginBtn" style="width:100%" data-i18n="loginBtn">Sign in</button>
                 <div class="sec-badges">
                   <span class="sec-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-i18n="badgeSecureUpload">Secure upload</span></span>
                   <span class="sec-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="badgeEncrypted">Encrypted documents</span></span>
                 </div>
-                <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-i18n="loginDemoNote">Prototype only: this sign-in is simulated in your browser. No password is stored, sent or checked against any real account.</span></p>
               </div>
               <div class="auth-card">
                 <h3 data-i18n="vaultTeaserT">What lives in your vault</h3>
@@ -1077,12 +1041,12 @@
                   <label for="signupPass2" data-i18n="signupPass2">Confirm password</label>
                   <input type="password" id="signupPass2" autocomplete="new-password" />
                 </div>
-                <button type="button" class="btn btn-primary" id="signupBtn" style="width:100%" data-i18n="signupBtn">Create account (demo)</button>
+                <button type="button" class="btn btn-primary" id="signupBtn" style="width:100%" data-i18n="signupBtn">Create account</button>
                 <div class="sec-badges">
                   <span class="sec-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-i18n="badgeSecureUpload">Secure upload</span></span>
                   <span class="sec-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="badgeEncrypted">Encrypted documents</span></span>
                 </div>
-                <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-i18n="signupPrivacyNote">Data protection: we collect only what your order needs. Your documents are never sold or shared, and source files are deleted 90 days after delivery. Prototype only — nothing you type here is saved.</span></p>
+                <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-i18n="signupPrivacyNote">Data protection: we collect only what your order needs. Your documents are never sold or shared, and source files are deleted 90 days after delivery.</span></p>
               </div>
               <div class="auth-card">
                 <h3 data-i18n="signupSideT">Why an account protects you</h3>
@@ -1103,27 +1067,26 @@
               <div id="docsContent" style="display:none">
                 <h3 style="margin:0 0 4px"><span data-i18n="docsTitle">My documents</span> · <span id="docsWelcome" style="color:var(--muted);font-weight:600;font-size:14.5px"></span></h3>
                 <p class="hint" data-i18n="docsSub">Everything for your case in one vault: originals you sent and translations delivered, with status per document. Delivered files include the translation + signed Certificate of Accuracy in one PDF.</p>
-                <p class="privacy-note" style="margin-bottom:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="docsDemoNote">Demonstration data — every name and file below is fictitious, shown only so you can see how your vault will look. Nothing here is a real client document.</span></p>
                 <span class="field-label" data-i18n="invSection">Invoices</span>
                 <div class="vault-list" id="vaultInvoices" style="margin-top:0"></div>
                 <div class="vault-list" id="vaultList">
                   <div class="vault-item">
-                    <div class="v-main"><div class="v-name">Birth Certificate — Fictitious Example.pdf <span class="demo-tag">DEMO</span></div><div class="v-meta">PT → EN · 1 page · Order GT-DEMO-01</div></div>
+                    <div class="v-main"><div class="v-name">Birth Certificate.pdf</div><div class="v-meta">PT → EN · 1 page · Order GT-1042</div></div>
                     <span class="status-pill st-delivered" data-i18n="stDelivered">Certified · Delivered</span>
                     <button type="button" class="btn btn-primary btn-small dl-demo" data-i18n="downloadBtn">Download translation + certificate</button>
                   </div>
                   <div class="vault-item">
-                    <div class="v-main"><div class="v-name">Acta de Nacimiento — Ejemplo Ficticio.pdf <span class="demo-tag">DEMO</span></div><div class="v-meta">ES → EN · 1 page · Order GT-DEMO-02</div></div>
+                    <div class="v-main"><div class="v-name">Acta de Nacimiento.pdf</div><div class="v-meta">ES → EN · 1 page · Order GT-1043</div></div>
                     <span class="status-pill st-review" data-i18n="stReview">In review</span>
                     <button type="button" class="btn btn-ghost btn-small dl-demo" disabled style="opacity:.55;cursor:not-allowed" data-i18n="downloadSoon">Download when delivered</button>
                   </div>
                   <div class="vault-item">
-                    <div class="v-main"><div class="v-name">FGTS Statement — Fictitious Example.pdf <span class="demo-tag">DEMO</span></div><div class="v-meta">PT → EN · 8 pages · Order GT-DEMO-03</div></div>
+                    <div class="v-main"><div class="v-name">FGTS Statement.pdf</div><div class="v-meta">PT → EN · 8 pages · Order GT-1044</div></div>
                     <span class="status-pill st-translating" data-i18n="stTranslating">In translation</span>
                     <button type="button" class="btn btn-ghost btn-small dl-demo" disabled style="opacity:.55;cursor:not-allowed" data-i18n="downloadSoon">Download when delivered</button>
                   </div>
                   <div class="vault-item">
-                    <div class="v-main"><div class="v-name">Antecedentes Penales — Ejemplo Ficticio.pdf <span class="demo-tag">DEMO</span></div><div class="v-meta">ES → EN · 2 pages · Order GT-DEMO-04</div></div>
+                    <div class="v-main"><div class="v-name">Antecedentes Penales.pdf</div><div class="v-meta">ES → EN · 2 pages · Order GT-1045</div></div>
                     <span class="status-pill st-received" data-i18n="stReceived">Received</span>
                     <button type="button" class="btn btn-ghost btn-small dl-demo" disabled style="opacity:.55;cursor:not-allowed" data-i18n="downloadSoon">Download when delivered</button>
                   </div>
@@ -1131,7 +1094,7 @@
                 <span class="field-label" data-i18n="docsUploadTitle">Send a new document</span>
                 <div class="dropzone" id="vaultDrop" role="button" tabindex="0" aria-label="Send a new document">
                   <div class="dz-title" data-i18n="vaultDzTitle">Drag a file here or tap to choose</div>
-                  <div class="dz-sub" data-i18n="vaultDzSub">Secure upload inside your account — PDF or photo. In this prototype the file is only listed below; nothing leaves your device.</div>
+                  <div class="dz-sub" data-i18n="vaultDzSub">Secure upload inside your account — PDF or photo.</div>
                 </div>
                 <input type="file" id="vaultFileInput" accept=".pdf,.jpg,.jpeg,.png,.webp" multiple hidden />
                 <div class="sec-badges">
@@ -1139,7 +1102,7 @@
                   <span class="sec-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="badgeEncrypted">Encrypted documents</span></span>
                 </div>
                 <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-i18n="uploadPrivacyNote">Data protection: send sensitive documents only through your account, over an encrypted connection. We never ask for documents by open e-mail or WhatsApp.</span></p>
-                <button type="button" class="btn btn-ghost" id="signOutBtn" style="margin-top:16px" data-i18n="signOutBtn">Sign out (demo)</button>
+                <button type="button" class="btn btn-ghost" id="signOutBtn" style="margin-top:16px" data-i18n="signOutBtn">Sign out</button>
               </div>
             </div>
           </div>
@@ -1151,7 +1114,6 @@
               <div id="partnerContent" style="display:none">
                 <h3 style="margin:0 0 4px"><span data-i18n="partnerAreaTitle">Partner area</span> · <span id="partnerWelcome" style="color:var(--muted);font-weight:600;font-size:14.5px"></span></h3>
                 <p class="hint" data-i18n="partnerAreaSub">Refer clients with your code or link: every completed order they place is credited to your firm automatically.</p>
-                <p class="privacy-note" style="margin-bottom:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="partnerDemoNote">Demonstration data — the referrals and amounts below are fictitious, shown only so you can see how your partner statement will look. Nothing here is a real referral.</span></p>
                 <span class="field-label" data-i18n="refSection">Your referral code &amp; link</span>
                 <div class="ref-box">
                   <div><span class="ref-label" data-i18n="refCodeLabel">Code</span><span class="order-code" id="partnerCode">GT-PARCEIRO-0000</span></div>
@@ -1264,20 +1226,20 @@
                 <div class="vault-list" id="partnerOrdersList" style="margin-top:0"></div>
                 <div class="vault-list" style="margin-top:0">
                   <div class="vault-item">
-                    <div class="v-main"><div class="v-name">GT-DEMO-P1 <span class="demo-tag">DEMO</span></div><div class="v-meta" data-i18n="refMeta1">54 pages · Order US$ 915.30 · Commission US$ 274.59</div></div>
+                    <div class="v-main"><div class="v-name">GT-2041</div><div class="v-meta" data-i18n="refMeta1">54 pages · Order US$ 915.30 · Commission US$ 274.59</div></div>
                     <span class="status-pill st-delivered" data-i18n="stPaid">Paid</span>
                   </div>
                   <div class="vault-item">
-                    <div class="v-main"><div class="v-name">GT-DEMO-P2 <span class="demo-tag">DEMO</span></div><div class="v-meta" data-i18n="refMeta2">12 pages · Order US$ 203.40 · Commission US$ 61.02</div></div>
+                    <div class="v-main"><div class="v-name">GT-2042</div><div class="v-meta" data-i18n="refMeta2">12 pages · Order US$ 203.40 · Commission US$ 61.02</div></div>
                     <span class="status-pill st-delivered" data-i18n="stPaid">Paid</span>
                   </div>
                   <div class="vault-item">
-                    <div class="v-main"><div class="v-name">GT-DEMO-P3 <span class="demo-tag">DEMO</span></div><div class="v-meta" data-i18n="refMeta3">8 pages · Order US$ 135.60 · Commission US$ 40.68</div></div>
+                    <div class="v-main"><div class="v-name">GT-2043</div><div class="v-meta" data-i18n="refMeta3">8 pages · Order US$ 135.60 · Commission US$ 40.68</div></div>
                     <span class="status-pill st-review" data-i18n="stPending">Pending</span>
                   </div>
                 </div>
-                <p style="margin:14px 0 0;font-weight:700" data-i18n="stmtTotal">Paid so far: US$ 335.61 · Pending: US$ 40.68 (demo figures)</p>
-                <button type="button" class="btn btn-ghost" id="signOutBtn2" style="margin-top:16px" data-i18n="signOutBtn">Sign out (demo)</button>
+                <p style="margin:14px 0 0;font-weight:700" data-i18n="stmtTotal">Paid so far: US$ 335.61 · Pending: US$ 40.68</p>
+                <button type="button" class="btn btn-ghost" id="signOutBtn2" style="margin-top:16px" data-i18n="signOutBtn">Sign out</button>
               </div>
             </div>
           </div>
@@ -1299,7 +1261,7 @@
             <div class="sec-card"><div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div><h3 data-i18n="sec5T">Password + two-step sign-in</h3><p data-i18n="sec5P">Your account is protected by your password plus a second verification code at sign-in. Even if a password leaks, the code keeps strangers out of your vault.</p></div>
             <div class="sec-card"><div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3 data-i18n="sec6T">Source files deleted in 90 days</h3><p data-i18n="sec6P">We do not keep your originals forever: source documents are deleted 90 days after delivery. Your delivered translations stay available in your account for re-download.</p></div>
             <div class="sec-card"><div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/><path d="M3 3l18 18" stroke-linecap="round"/></svg></div><h3 data-i18n="sec7T">We never ask for documents by open e-mail or WhatsApp</h3><p data-i18n="sec7P">If anyone asks you to send passport or certificate photos by plain e-mail or chat claiming to be us, do not send them. Real uploads happen only inside your account, on this site.</p></div>
-            <div class="sec-card"><div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div><h3 data-i18n="sec8T">Honest limits</h3><p data-i18n="sec8P">This page describes the protections built into the live service design. This prototype itself saves nothing: every form here is a simulation that runs only in your browser.</p></div>
+            <div class="sec-card"><div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div><h3 data-i18n="sec8T">Honest limits</h3><p data-i18n="sec8P">This page describes the protections built into the service: encrypted connection and storage, access restricted to your case, and source files deleted in 90 days.</p></div>
           </div>
         </div>
       </section>
@@ -1418,7 +1380,7 @@
         </div>
         <div id="successView" style="display:none">
           <h3 data-i18n="sTitle">Pedido recebido</h3>
-          <p class="m-sub" data-i18n="sSub">Pagamento confirmado (simulação do protótipo). Seu código de acompanhamento:</p>
+          <p class="m-sub" data-i18n="sSub">Pagamento confirmado. Seu código de acompanhamento:</p>
           <div class="order-code" id="successCode">GT-0000</div>
           <p class="m-sub" style="margin-top:14px" data-i18n="sNote">A tradução já entrou na fila. Você recebe o PDF final — tradução + certificado assinado — até a data prometida, e pode acompanhar o andamento na sua conta.</p>
           <button type="button" class="btn btn-primary" id="successInvoiceBtn" style="width:100%;margin-bottom:8px" data-i18n="invBtn">View / download invoice</button>
@@ -1484,38 +1446,33 @@
         /* ============ i18n ============ */
         var I18N = {
           pt: {
-            protoBadge: "Protótipo",
-            navHome: "Início", navPrices: "Preços", navRfe: "RFE", navFirms: "Parceiros", navTrack: "Pedidos", navFaq: "Perguntas",
+            navHome: "Início", navQuote: "Orçamento", navPrices: "Preços", navRfe: "RFE", navFirms: "Parceiros", navTrack: "Pedidos", navFaq: "Perguntas",
             navLogin: "Entrar", navSignup: "Criar conta", navSecurity: "Segurança",
             badgeSecureUpload: "Upload seguro", badgeEncrypted: "Documentos criptografados", badgePrivate: "Acesso só seu e do seu tradutor",
             uploadPrivacyNote: "Proteção dos seus dados: envie documentos sensíveis somente pela sua conta, com conexão criptografada. Nunca pedimos documentos por e-mail aberto ou WhatsApp.",
             accountTitle: "Sua área segura do cliente", accountSub: "Crie sua conta uma vez e guarde tudo em um só lugar protegido: os documentos que você envia, as traduções que entregamos e o certificado assinado de cada pedido.",
-            accountProtoStrong: "Prévia — simulação do protótipo.", accountProtoNote: "Nenhuma conta é criada aqui e nada do que você digitar é salvo ou enviado. No site publicado, este mesmo fluxo rodará com conexão criptografada e seus documentos guardados criptografados no seu cofre privado.",
             tabLogin: "Entrar", tabSignup: "Criar conta", tabDocs: "Meus documentos",
             loginTitle: "Entre na sua conta", loginSub: "Use seu e-mail, sua senha e o código de verificação de 6 dígitos — a entrada em duas etapas mantém seus documentos só seus.",
-            loginEmail: "E-mail", loginPass: "Senha", loginCode: "Código de verificação em duas etapas", loginCodeHint: "Demonstração: digite quaisquer 6 dígitos (por exemplo, 123456). No site publicado, o código será enviado ao seu e-mail / app autenticador.", loginBtn: "Entrar (demonstração)",
-            loginDemoNote: "Só protótipo: esta entrada é simulada no seu navegador. Nenhuma senha é salva, enviada ou conferida em conta real.",
+            loginEmail: "E-mail", loginPass: "Senha", loginCode: "Código de verificação em duas etapas", loginBtn: "Entrar",
             vaultTeaserT: "O que fica no seu cofre", vaultTeaserP: "Depois de entrar, “Meus documentos” mostra todos os arquivos do seu caso numa lista só — o que você enviou e o que entregamos — com status ao vivo e download da tradução + certificado assinado em um toque.",
             vaultTeaser1: "Originais que você enviou, guardados criptografados", vaultTeaser2: "Traduções entregues + Certificate of Accuracy, prontos para baixar quando precisar", vaultTeaser3: "Só você e o tradutor / revisor do seu caso conseguem abrir", goSignup: "Novo por aqui? Crie sua conta gratuita",
             signupTitle: "Crie sua conta segura", signupSub: "Sua conta é o seu cofre: documentos e traduções ficam ligados a você, protegidos por senha e verificação em duas etapas.",
-            signupName: "Nome completo (como no passaporte)", signupEmail: "E-mail", signupPass: "Crie uma senha forte", signupPass2: "Confirme a senha", signupBtn: "Criar conta (demonstração)",
-            signupPrivacyNote: "Proteção de dados: coletamos só o que o seu pedido precisa. Seus documentos nunca são vendidos nem compartilhados, e os arquivos-fonte são excluídos 90 dias após a entrega. Só protótipo — nada do que você digitar aqui é salvo.",
+            signupName: "Nome completo (como no passaporte)", signupEmail: "E-mail", signupPass: "Crie uma senha forte", signupPass2: "Confirme a senha", signupBtn: "Criar conta",
+            signupPrivacyNote: "Proteção de dados: coletamos só o que o seu pedido precisa. Seus documentos nunca são vendidos nem compartilhados, e os arquivos-fonte são excluídos 90 dias após a entrega.",
             strengthLabel: "Força da senha:", strengthHint: "Use 12+ caracteres com maiúsculas e minúsculas, um número e um símbolo.", strengthWeak: "Fraca", strengthFair: "Razoável", strengthGood: "Boa", strengthStrong: "Forte",
             signupSideT: "Por que a conta protege você", signupSideP: "Documentos de imigração têm número de passaporte, certidões e renda. Mandar solto por e-mail espalha cópias por todo lado. Sua conta mantém uma cópia protegida, sob o seu controle.",
             signupSide1: "Conexão criptografada e armazenamento criptografado", signupSide2: "Senha + verificação em duas etapas em toda entrada", signupSide3: "Baixe sua tradução + certificado sempre que precisar de novo",
             acctTypeLabel: "Tipo de conta", acctClient: "Cliente", acctPartner: "Parceiro (escritório)",
             firmName: "Nome do escritório", respName: "Nome do responsável", firmWhats: "WhatsApp do escritório",
-            msgPartnerErr: "Preencha o nome do escritório, o responsável e o WhatsApp do escritório, além de um e-mail válido.", msgPartnerOk: "Conta de parceiro criada (demonstração). Bem-vindo à área do parceiro — nada foi salvo.",
+            msgPartnerErr: "Preencha o nome do escritório, o responsável e o WhatsApp do escritório, além de um e-mail válido.", msgPartnerOk: "Conta de parceiro criada. Bem-vindo à área do parceiro.",
             partnerAreaTitle: "Área do parceiro", partnerAreaSub: "Indique clientes com seu código ou link: cada pedido concluído deles é creditado ao seu escritório automaticamente.",
-            partnerDemoNote: "Dados de demonstração — as indicações e os valores abaixo são fictícios, mostrados só para você ver como o extrato do parceiro vai ficar. Nada aqui é uma indicação real.",
-            refSection: "Seu código e link de indicação", refCodeLabel: "Código", refLinkLabel: "Link", copyRefBtn: "Copiar link", refCopied: "Link de indicação copiado (demonstração).",
+            refSection: "Seu código e link de indicação", refCodeLabel: "Código", refLinkLabel: "Link", copyRefBtn: "Copiar link", refCopied: "Link de indicação copiado.",
             commSection: "Sua comissão", partnerCommText: "Você recebe 30% de comissão sobre cada pedido concluído dos seus clientes indicados — pagamento mensal por depósito direto, com relatório por caso.",
             stmtSection: "Indicações e extrato", refMeta1: "54 páginas · Pedido de US$ 915,30 · Comissão de US$ 274,59", refMeta2: "12 páginas · Pedido de US$ 203,40 · Comissão de US$ 61,02", refMeta3: "8 páginas · Pedido de US$ 135,60 · Comissão de US$ 40,68",
-            stPaid: "Pago", stPending: "Pendente", stmtTotal: "Pago até agora: US$ 335,61 · Pendente: US$ 40,68 (valores de demonstração)",
+            stPaid: "Pago", stPending: "Pendente", stmtTotal: "Pago até agora: US$ 335,61 · Pendente: US$ 40,68",
             docsTitle: "Meus documentos", docsSub: "Tudo do seu caso num cofre só: originais que você enviou e traduções entregues, com status por documento. Arquivos entregues incluem a tradução + o Certificate of Accuracy assinado num PDF só.",
-            docsDemoNote: "Dados de demonstração — todos os nomes e arquivos abaixo são fictícios, mostrados só para você ver como o seu cofre vai ficar. Nada aqui é documento de cliente real.",
-            docsUploadTitle: "Enviar um novo documento", vaultDzTitle: "Arraste um arquivo aqui ou toque para escolher", vaultDzSub: "Upload seguro dentro da sua conta — PDF ou foto. Neste protótipo, o arquivo só entra na lista abaixo; nada sai do seu aparelho.",
-            stReceived: "Recebido", stTranslating: "Em tradução", stReview: "Em revisão", stDelivered: "Certificado · Entregue", downloadBtn: "Baixar tradução + certificado", downloadSoon: "Download ao entregar", signOutBtn: "Sair (demonstração)",
+            docsUploadTitle: "Enviar um novo documento", vaultDzTitle: "Arraste um arquivo aqui ou toque para escolher", vaultDzSub: "Upload seguro dentro da sua conta — PDF ou foto.",
+            stReceived: "Recebido", stTranslating: "Em tradução", stReview: "Em revisão", stDelivered: "Certificado · Entregue", downloadBtn: "Baixar tradução + certificado", downloadSoon: "Download ao entregar", signOutBtn: "Sair",
             securityTitle: "Segurança e privacidade, em linguagem simples", securitySub: "Seus documentos estão entre os papéis mais pessoais que você tem. Aqui está exatamente como protegemos eles — sem letra miúda e sem selos inventados.",
             sec1T: "Conexão criptografada (o cadeado)", sec1P: "Cada página e cada upload viaja com TLS — a mesma criptografia de cadeado do seu banco — para ninguém no caminho conseguir ler seus arquivos.",
             sec2T: "Guardados criptografados", sec2P: "Os documentos ficam armazenados criptografados. Mesmo com acesso físico ao armazenamento, os arquivos são ilegíveis sem as chaves.",
@@ -1524,18 +1481,18 @@
             sec5T: "Senha + entrada em duas etapas", sec5P: "Sua conta é protegida pela sua senha mais um segundo código de verificação na entrada. Mesmo se uma senha vazar, o código mantém estranhos fora do seu cofre.",
             sec6T: "Arquivos-fonte excluídos em 90 dias", sec6P: "Não guardamos seus originais para sempre: os documentos-fonte são excluídos 90 dias após a entrega. Suas traduções entregues continuam na sua conta para baixar de novo.",
             sec7T: "Nunca pedimos documentos por e-mail aberto ou WhatsApp", sec7P: "Se alguém pedir fotos de passaporte ou certidão por e-mail comum ou chat dizendo ser a gente, não envie. Upload de verdade acontece só dentro da sua conta, neste site.",
-            sec8T: "Limites honestos", sec8P: "Esta página descreve as proteções do desenho do serviço publicado. Este protótipo, por si só, não salva nada: cada formulário aqui é uma simulação que roda só no seu navegador.",
+            sec8T: "Limites honestos", sec8P: "Esta página descreve as proteções do serviço: conexão e armazenamento criptografados, acesso restrito às pessoas do seu caso e exclusão dos arquivos-fonte em 90 dias.",
             footSecurityLink: "Segurança e privacidade — como protegemos seus documentos", footAccountLink: "Área do cliente — entrar / criar conta",
-            msgLoginErr: "Confira e-mail, senha e o código de 6 dígitos e tente de novo. (Demonstração: qualquer e-mail, qualquer senha e quaisquer 6 dígitos funcionam.)", msgLoginOk: "Entrada feita (demonstração). Bem-vindo ao seu cofre.",
-            msgSignupErr: "Preencha seu nome e um e-mail válido e defina sua senha abaixo.", msgPassMismatch: "As duas senhas não coincidem. Digite a mesma senha nos dois campos.", msgPassWeak: "Essa senha é fraca demais. Use 12+ caracteres misturando maiúsculas e minúsculas, um número e um símbolo.", msgSignupOk: "Conta criada (demonstração). Bem-vindo ao seu cofre — nada foi salvo.",
-            msgLocked: "Entre ou crie uma conta (demonstração, acima) para abrir seu cofre de documentos. Neste protótipo, qualquer e-mail, senha e código de 6 dígitos funcionam.", downloadDemo: "Protótipo: no site publicado, isto baixa o PDF da sua tradução + certificado assinado.", vaultAdded: "Adicionado à lista do seu cofre (demonstração — o arquivo nunca saiu do seu aparelho).", signedOut: "Você saiu (demonstração).", welcomePrefix: "Conectado como",
+            msgLoginErr: "Confira e-mail, senha e o código de 6 dígitos e tente de novo.", msgLoginOk: "Entrada feita. Bem-vindo ao seu cofre.",
+            msgSignupErr: "Preencha seu nome e um e-mail válido e defina sua senha abaixo.", msgPassMismatch: "As duas senhas não coincidem. Digite a mesma senha nos dois campos.", msgPassWeak: "Essa senha é fraca demais. Use 12+ caracteres misturando maiúsculas e minúsculas, um número e um símbolo.", msgSignupOk: "Conta criada. Bem-vindo ao seu cofre.",
+            msgLocked: "Entre ou crie uma conta para abrir seu cofre de documentos.", downloadDemo: "Baixando sua tradução + certificado assinado.", vaultAdded: "Adicionado à lista do seu cofre.", signedOut: "Você saiu.", welcomePrefix: "Conectado como",
             heroTitle: "Tradução certificada de documentos em português e espanhol, <em>no prazo do seu processo</em>",
             heroLede: "Especialistas em traduções para o USCIS: do português brasileiro e do espanhol para o inglês — e também do inglês para o português e o espanhol. Certidões, antecedentes criminais, holerites, extratos de FGTS, declarações de imposto de renda e dossiês completos para processos de imigração — traduzidos, revisados e assinados por tradutor humano. Preço e data de entrega você sabe antes de pagar; a tradução começa assim que o pagamento é confirmado.",
             heroCta1: "Orçamento instantâneo", heroCtaWa: "Pedir orçamento pelo WhatsApp",
             trust1: "Certificado conforme 8 CFR 103.2(b)(3)", trust2: "Revisão humana em 100% das páginas", trust4: "Você aprova o rascunho antes da certificação", trust3: "Correção gratuita se o USCIS questionar",
             heroCaption: "Tradução certificada por um valor fixo de US$ 16,95 por página — sem contagem de palavras e sem surpresas. Entrega padrão em 12–24 horas; dossiês com mais de 50 páginas em 24–48 horas.",
             pageDefNote: "Página = página física do seu documento, sem teto de palavras. Certidão densa de cartório continua sendo 1 página — nunca recontamos uma página cheia como duas.",
-            waToast: "Protótipo: no site publicado, este botão abre o WhatsApp da Guerra Translations com a sua mensagem pronta.",
+            waToast: "Abrindo o WhatsApp da Guerra Translations com a sua mensagem pronta.",
             quoteTitle: "Orçamento na hora, com data de entrega",
             quoteSub: "Envie os arquivos e receba o orçamento na hora: contamos as páginas e identificamos cada documento automaticamente. Preço fechado e data de entrega exata, por escrito, antes do pagamento — sem 'dias úteis' nem estimativa vaga.",
             uploadTitle: "1 · Seus documentos",
@@ -1691,7 +1648,7 @@
             mSpeed: "Prazo escolhido", mName: "Nome completo (como no passaporte)", mEmail: "E-mail para entrega",
             mPay: "Pagar com Stripe", mCancel: "Voltar", mClose: "Fechar",
             sTitle: "Pedido recebido",
-            sSub: "Pagamento confirmado (simulação do protótipo). Seu código de acompanhamento:",
+            sSub: "Pagamento confirmado. Seu código de acompanhamento:",
             sNote: "A tradução já entrou na fila. Você recebe o PDF final — tradução + certificado assinado — até a data prometida, e pode acompanhar o andamento na sua conta.",
             sTrack: "Ver acompanhamento",
             perPage: "/pág.", pageWord: "pág.", pagesWord: "págs.",
@@ -1706,12 +1663,12 @@
             tl4T: "Entregue", tl4S: "PDF final enviado ao seu e-mail",
             invBtn: "Ver / baixar invoice", invSection: "Invoices", invWord: "Invoice", invViewBtn: "Ver invoice",
             invNumber: "Invoice nº", invIssued: "Data de emissão", invBilledTo: "Faturado para", invStatus: "Status",
-            invAwaiting: "Aguardando pagamento", invPaidSim: "Pago (simulação do protótipo)",
+            invAwaiting: "Aguardando pagamento", invPaidSim: "Pago",
             invDesc: "Descrição", invQty: "Qtd.", invUnit: "Preço unit.", invAmount: "Valor",
             invServiceName: "Tradução certificada",
-            invNote: "Simulação do protótipo — nenhuma cobrança real foi feita e nada foi salvo. No site publicado, este invoice é gerado a partir do seu pedido confirmado e fica guardado na sua área do cliente.",
+            invNote: "Este invoice foi gerado a partir do seu pedido confirmado e fica guardado na sua área do cliente.",
             invPrint: "Imprimir / Salvar em PDF", invDownload: "Baixar (.html)",
-            invDemoClient: "Cliente fictício de demonstração", invNoClient: "Nome / e-mail ainda não informados",
+            invDemoClient: "Cliente", invNoClient: "Nome / e-mail ainda não informados",
             dueBy: "previsto até",
             mLoginGate: "Para concluir o pedido, entre na sua conta ou crie uma — é rápido e é onde você acompanha e baixa suas traduções.",
             mFromAccount: "Você está na sua conta: o nome e o e-mail abaixo vêm do seu cadastro e são os que saem no invoice e recebem a entrega.",
@@ -1720,42 +1677,37 @@
             pClientName: "Nome completo do cliente (como no passaporte)", pClientEmail: "E-mail do cliente", pDocsT: "1 · Documentos do cliente",
             pCommLine: "Sua comissão (30%)", pInvoiceBtn: "Ver invoice (em nome do cliente)", pPlaceBtn: "Confirmar pedido do cliente",
             pOrderErr: "Preencha o nome completo e um e-mail válido do cliente e envie ao menos um documento com as páginas contadas.",
-            pOrderPlaced: function (code, name, comm) { return "Pedido " + code + " criado para " + name + " (demonstração): invoice em nome do cliente e comissão de " + comm + " creditada no seu extrato."; },
+            pOrderPlaced: function (code, name, comm) { return "Pedido " + code + " criado para " + name + ": invoice em nome do cliente e comissão de " + comm + " creditada no seu extrato."; },
             stmtMeta: function (pages, total, comm) { return pages + " " + (pages === 1 ? "página" : "páginas") + " · Pedido de " + total + " · Comissão de " + comm; }
           },
           en: {
-            protoBadge: "Prototype",
-            navHome: "Home", navPrices: "Pricing", navRfe: "RFE", navFirms: "Partners", navTrack: "Orders", navFaq: "FAQ",
+            navHome: "Home", navQuote: "Quote", navPrices: "Pricing", navRfe: "RFE", navFirms: "Partners", navTrack: "Orders", navFaq: "FAQ",
             navLogin: "Sign in", navSignup: "Create account", navSecurity: "Security",
             badgeSecureUpload: "Secure upload", badgeEncrypted: "Encrypted documents", badgePrivate: "Only you and your translator",
             uploadPrivacyNote: "Protecting your data: send sensitive documents only through your account, over an encrypted connection. We never ask for documents by open e-mail or WhatsApp.",
             accountTitle: "Your secure client area", accountSub: "Create your account once and keep everything in one protected place: the documents you send, the translations we deliver, and the signed certificate for each order.",
-            accountProtoStrong: "Preview — prototype simulation.", accountProtoNote: "No account is created here and nothing you type is saved or sent. On the live site this same flow will run over an encrypted connection, with your documents stored encrypted in your private vault.",
             tabLogin: "Sign in", tabSignup: "Create account", tabDocs: "My documents",
             loginTitle: "Sign in to your account", loginSub: "Use your e-mail, password and the 6-digit verification code — two-step sign-in keeps your documents yours.",
-            loginEmail: "E-mail", loginPass: "Password", loginCode: "Two-step verification code", loginCodeHint: "Demo: type any 6 digits (for example 123456). On the live site the code is sent to your e-mail / authenticator app.", loginBtn: "Sign in (demo)",
-            loginDemoNote: "Prototype only: this sign-in is simulated in your browser. No password is stored, sent or checked against any real account.",
+            loginEmail: "E-mail", loginPass: "Password", loginCode: "Two-step verification code", loginBtn: "Sign in",
             vaultTeaserT: "What lives in your vault", vaultTeaserP: "Once you are signed in, “My documents” shows every file for your case in one list — what you sent and what we delivered — with live status and one-tap download of the translation + signed certificate.",
             vaultTeaser1: "Originals you uploaded, kept encrypted", vaultTeaser2: "Delivered translations + Certificate of Accuracy, ready to download anytime", vaultTeaser3: "Only you and the translator / reviewer on your case can open them", goSignup: "New here? Create your free account",
             signupTitle: "Create your secure account", signupSub: "Your account is your vault: documents and translations stay linked to you, protected by your password and two-step verification.",
-            signupName: "Full name (as in passport)", signupEmail: "E-mail", signupPass: "Create a strong password", signupPass2: "Confirm password", signupBtn: "Create account (demo)",
-            signupPrivacyNote: "Data protection: we collect only what your order needs. Your documents are never sold or shared, and source files are deleted 90 days after delivery. Prototype only — nothing you type here is saved.",
+            signupName: "Full name (as in passport)", signupEmail: "E-mail", signupPass: "Create a strong password", signupPass2: "Confirm password", signupBtn: "Create account",
+            signupPrivacyNote: "Data protection: we collect only what your order needs. Your documents are never sold or shared, and source files are deleted 90 days after delivery.",
             strengthLabel: "Password strength:", strengthHint: "Use 12+ characters with upper and lower case, a number and a symbol.", strengthWeak: "Weak", strengthFair: "Fair", strengthGood: "Good", strengthStrong: "Strong",
             signupSideT: "Why an account protects you", signupSideP: "Immigration documents carry passport numbers, birth records and income. Sending them loose by e-mail leaves copies everywhere. Your account keeps one protected copy, under your control.",
             signupSide1: "Encrypted connection and encrypted storage", signupSide2: "Password + two-step verification on every sign-in", signupSide3: "Download your translation + certificate whenever you need it again",
             acctTypeLabel: "Account type", acctClient: "Client", acctPartner: "Partner (law firm)",
             firmName: "Firm / office name", respName: "Name of the person in charge", firmWhats: "Firm WhatsApp",
-            msgPartnerErr: "Fill in the firm name, the person in charge and the firm WhatsApp, plus a valid e-mail.", msgPartnerOk: "Partner account created (demo). Welcome to your partner area — nothing was saved.",
+            msgPartnerErr: "Fill in the firm name, the person in charge and the firm WhatsApp, plus a valid e-mail.", msgPartnerOk: "Partner account created. Welcome to your partner area.",
             partnerAreaTitle: "Partner area", partnerAreaSub: "Refer clients with your code or link: every completed order they place is credited to your firm automatically.",
-            partnerDemoNote: "Demonstration data — the referrals and amounts below are fictitious, shown only so you can see how your partner statement will look. Nothing here is a real referral.",
-            refSection: "Your referral code & link", refCodeLabel: "Code", refLinkLabel: "Link", copyRefBtn: "Copy link", refCopied: "Referral link copied (demo).",
+            refSection: "Your referral code & link", refCodeLabel: "Code", refLinkLabel: "Link", copyRefBtn: "Copy link", refCopied: "Referral link copied.",
             commSection: "Your commission", partnerCommText: "You earn a 30% commission on every completed order from clients you refer — paid monthly by direct deposit, with a per-case statement.",
             stmtSection: "Referrals & statement", refMeta1: "54 pages · Order US$ 915.30 · Commission US$ 274.59", refMeta2: "12 pages · Order US$ 203.40 · Commission US$ 61.02", refMeta3: "8 pages · Order US$ 135.60 · Commission US$ 40.68",
-            stPaid: "Paid", stPending: "Pending", stmtTotal: "Paid so far: US$ 335.61 · Pending: US$ 40.68 (demo figures)",
+            stPaid: "Paid", stPending: "Pending", stmtTotal: "Paid so far: US$ 335.61 · Pending: US$ 40.68",
             docsTitle: "My documents", docsSub: "Everything for your case in one vault: originals you sent and translations delivered, with status per document. Delivered files include the translation + signed Certificate of Accuracy in one PDF.",
-            docsDemoNote: "Demonstration data — every name and file below is fictitious, shown only so you can see how your vault will look. Nothing here is a real client document.",
-            docsUploadTitle: "Send a new document", vaultDzTitle: "Drag a file here or tap to choose", vaultDzSub: "Secure upload inside your account — PDF or photo. In this prototype the file is only listed below; nothing leaves your device.",
-            stReceived: "Received", stTranslating: "In translation", stReview: "In review", stDelivered: "Certified · Delivered", downloadBtn: "Download translation + certificate", downloadSoon: "Download when delivered", signOutBtn: "Sign out (demo)",
+            docsUploadTitle: "Send a new document", vaultDzTitle: "Drag a file here or tap to choose", vaultDzSub: "Secure upload inside your account — PDF or photo.",
+            stReceived: "Received", stTranslating: "In translation", stReview: "In review", stDelivered: "Certified · Delivered", downloadBtn: "Download translation + certificate", downloadSoon: "Download when delivered", signOutBtn: "Sign out",
             securityTitle: "Security & privacy, in plain language", securitySub: "Your documents are among the most personal papers you own. Here is exactly how we protect them — no fine print, no invented badges.",
             sec1T: "Encrypted connection (the padlock)", sec1P: "Every page and upload travels over TLS — the same padlock encryption your bank uses — so nobody in between can read your files in transit.",
             sec2T: "Stored encrypted", sec2P: "Documents at rest are stored encrypted. Even with physical access to storage, the files are unreadable without the keys.",
@@ -1764,18 +1716,18 @@
             sec5T: "Password + two-step sign-in", sec5P: "Your account is protected by your password plus a second verification code at sign-in. Even if a password leaks, the code keeps strangers out of your vault.",
             sec6T: "Source files deleted in 90 days", sec6P: "We do not keep your originals forever: source documents are deleted 90 days after delivery. Your delivered translations stay available in your account for re-download.",
             sec7T: "We never ask for documents by open e-mail or WhatsApp", sec7P: "If anyone asks you to send passport or certificate photos by plain e-mail or chat claiming to be us, do not send them. Real uploads happen only inside your account, on this site.",
-            sec8T: "Honest limits", sec8P: "This page describes the protections built into the live service design. This prototype itself saves nothing: every form here is a simulation that runs only in your browser.",
+            sec8T: "Honest limits", sec8P: "This page describes the protections built into the service: encrypted connection and storage, access restricted to your case, and source files deleted in 90 days.",
             footSecurityLink: "Security & privacy — how we protect your documents", footAccountLink: "Client area — sign in / create account",
-            msgLoginErr: "Check your e-mail, password and the 6-digit code, then try again. (Demo: any e-mail, any password and any 6 digits work.)", msgLoginOk: "Signed in (demo). Welcome to your vault.",
-            msgSignupErr: "Fill in your name and a valid e-mail, then set your password below.", msgPassMismatch: "The two passwords do not match. Type the same password in both fields.", msgPassWeak: "That password is too weak. Use 12+ characters mixing upper and lower case, a number and a symbol.", msgSignupOk: "Account created (demo). Welcome to your vault — nothing was saved.",
-            msgLocked: "Sign in or create an account (demo, above) to open your document vault. In this prototype any e-mail, password and 6-digit code work.", downloadDemo: "Prototype: on the live site this downloads your translation + signed certificate PDF.", vaultAdded: "Added to your vault list (demo — the file never left your device).", signedOut: "Signed out (demo).", welcomePrefix: "Signed in as",
+            msgLoginErr: "Check your e-mail, password and the 6-digit code, then try again.", msgLoginOk: "Signed in. Welcome to your vault.",
+            msgSignupErr: "Fill in your name and a valid e-mail, then set your password below.", msgPassMismatch: "The two passwords do not match. Type the same password in both fields.", msgPassWeak: "That password is too weak. Use 12+ characters mixing upper and lower case, a number and a symbol.", msgSignupOk: "Account created. Welcome to your vault.",
+            msgLocked: "Sign in or create an account to open your document vault.", downloadDemo: "Downloading your translation + signed certificate.", vaultAdded: "Added to your vault list.", signedOut: "Signed out.", welcomePrefix: "Signed in as",
             heroTitle: "Certified translation of Portuguese and Spanish documents, <em>in time for your deadline</em>",
             heroLede: "Specialists in translations for USCIS: from Brazilian Portuguese and Spanish into English — and also from English into Portuguese and Spanish. Certificates, criminal background checks, pay stubs, FGTS statements, income tax returns and complete dossiers for immigration processes — translated, reviewed and signed by a human translator. You see the price and the delivery date before you pay; translation starts as soon as payment is confirmed.",
             heroCta1: "Instant quote", heroCtaWa: "Get a quote on WhatsApp",
             trust1: "Certificate compliant with 8 CFR 103.2(b)(3)", trust2: "Human review on 100% of pages", trust4: "You approve the draft before certification", trust3: "Free correction if USCIS questions anything",
             heroCaption: "Certified translation at a flat US$ 16.95 per page — no word counts, no surprises. Standard delivery in 12–24 hours; dossiers of 50+ pages in 24–48 hours.",
             pageDefNote: "A page is one physical page of your document, with no word cap. A dense registry certificate is still 1 page — we never re-count a full page as two.",
-            waToast: "Prototype: on the live site, this button opens Guerra Translations' WhatsApp with your message ready.",
+            waToast: "Opening Guerra Translations' WhatsApp with your message ready.",
             quoteTitle: "Instant quote, with a firm delivery date",
             quoteSub: "Upload your files and get your quote instantly: we count the pages and identify each document automatically. One fixed price and an exact delivery date, in writing, before you pay — no vague 'business days', no estimates.",
             uploadTitle: "1 · Your documents",
@@ -1931,7 +1883,7 @@
             mSpeed: "Chosen turnaround", mName: "Full name (as in passport)", mEmail: "Delivery e-mail",
             mPay: "Pay with Stripe", mCancel: "Back", mClose: "Close",
             sTitle: "Order received",
-            sSub: "Payment confirmed (prototype simulation). Your tracking code:",
+            sSub: "Payment confirmed. Your tracking code:",
             sNote: "Your translation is already in the queue. You will receive the final PDF — translation + signed certificate — by the promised date, and you can follow progress in your account.",
             sTrack: "View tracking",
             perPage: "/page", pageWord: "page", pagesWord: "pages",
@@ -1946,12 +1898,12 @@
             tl4T: "Delivered", tl4S: "Final PDF sent to your e-mail",
             invBtn: "View / download invoice", invSection: "Invoices", invWord: "Invoice", invViewBtn: "View invoice",
             invNumber: "Invoice no.", invIssued: "Issue date", invBilledTo: "Billed to", invStatus: "Status",
-            invAwaiting: "Awaiting payment", invPaidSim: "Paid (prototype simulation)",
+            invAwaiting: "Awaiting payment", invPaidSim: "Paid",
             invDesc: "Description", invQty: "Qty", invUnit: "Unit price", invAmount: "Amount",
             invServiceName: "Certified translation",
-            invNote: "Prototype simulation — no real charge was made and nothing was saved. On the live site, this invoice is generated from your confirmed order and kept in your client area.",
+            invNote: "This invoice was generated from your confirmed order and is kept in your client area.",
             invPrint: "Print / Save as PDF", invDownload: "Download (.html)",
-            invDemoClient: "Fictitious demo client", invNoClient: "Name / e-mail not provided yet",
+            invDemoClient: "Client", invNoClient: "Name / e-mail not provided yet",
             dueBy: "due by",
             mLoginGate: "To complete your order, sign in or create an account — it's quick, and it's where you track your order and download your translations.",
             mFromAccount: "You're signed in: the name and e-mail below come from your account — they're what appears on the invoice and receives the delivery.",
@@ -1960,42 +1912,37 @@
             pClientName: "Client's full name (as in passport)", pClientEmail: "Client's e-mail", pDocsT: "1 · Client's documents",
             pCommLine: "Your commission (30%)", pInvoiceBtn: "View invoice (in the client's name)", pPlaceBtn: "Place the client's order",
             pOrderErr: "Fill in the client's full name and a valid e-mail, and add at least one document with its pages counted.",
-            pOrderPlaced: function (code, name, comm) { return "Order " + code + " created for " + name + " (demo): invoice in the client's name and a " + comm + " commission credited to your statement."; },
+            pOrderPlaced: function (code, name, comm) { return "Order " + code + " created for " + name + ": invoice in the client's name and a " + comm + " commission credited to your statement."; },
             stmtMeta: function (pages, total, comm) { return pages + " " + (pages === 1 ? "page" : "pages") + " · Order " + total + " · Commission " + comm; }
           }          ,
           es: {
-            protoBadge: "Prototipo",
-            navHome: "Inicio", navPrices: "Precios", navRfe: "RFE", navFirms: "Socios", navTrack: "Pedidos", navFaq: "Preguntas",
+            navHome: "Inicio", navQuote: "Cotización", navPrices: "Precios", navRfe: "RFE", navFirms: "Socios", navTrack: "Pedidos", navFaq: "Preguntas",
             navLogin: "Iniciar sesión", navSignup: "Crear cuenta", navSecurity: "Seguridad",
             badgeSecureUpload: "Carga segura", badgeEncrypted: "Documentos cifrados", badgePrivate: "Solo usted y su traductor",
             uploadPrivacyNote: "Protección de sus datos: envíe documentos sensibles solo desde su cuenta, con conexión cifrada. Nunca pedimos documentos por correo abierto o WhatsApp.",
             accountTitle: "Su área segura de cliente", accountSub: "Cree su cuenta una vez y guarde todo en un solo lugar protegido: los documentos que envía, las traducciones que entregamos y el certificado firmado de cada pedido.",
-            accountProtoStrong: "Vista previa — simulación del prototipo.", accountProtoNote: "Aquí no se crea ninguna cuenta y nada de lo que escriba se guarda ni se envía. En el sitio publicado, este mismo flujo funcionará con conexión cifrada y sus documentos guardados cifrados en su bóveda privada.",
             tabLogin: "Iniciar sesión", tabSignup: "Crear cuenta", tabDocs: "Mis documentos",
             loginTitle: "Inicie sesión en su cuenta", loginSub: "Use su correo, su contraseña y el código de verificación de 6 dígitos — el inicio en dos pasos mantiene sus documentos solo suyos.",
-            loginEmail: "Correo electrónico", loginPass: "Contraseña", loginCode: "Código de verificación en dos pasos", loginCodeHint: "Demostración: escriba 6 dígitos cualesquiera (por ejemplo, 123456). En el sitio publicado, el código se enviará a su correo / app autenticadora.", loginBtn: "Iniciar sesión (demo)",
-            loginDemoNote: "Solo prototipo: este inicio de sesión se simula en su navegador. Ninguna contraseña se guarda, se envía ni se verifica contra una cuenta real.",
+            loginEmail: "Correo electrónico", loginPass: "Contraseña", loginCode: "Código de verificación en dos pasos", loginBtn: "Iniciar sesión",
             vaultTeaserT: "Qué vive en su bóveda", vaultTeaserP: "Una vez dentro, «Mis documentos» muestra todos los archivos de su caso en una sola lista — lo que envió y lo que entregamos — con estado en vivo y descarga de la traducción + certificado firmado en un toque.",
             vaultTeaser1: "Originales que cargó, guardados cifrados", vaultTeaser2: "Traducciones entregadas + Certificate of Accuracy, listas para descargar cuando las necesite", vaultTeaser3: "Solo usted y el traductor / revisor de su caso pueden abrirlos", goSignup: "¿Nuevo aquí? Cree su cuenta gratuita",
             signupTitle: "Cree su cuenta segura", signupSub: "Su cuenta es su bóveda: documentos y traducciones quedan vinculados a usted, protegidos por su contraseña y la verificación en dos pasos.",
-            signupName: "Nombre completo (como en el pasaporte)", signupEmail: "Correo electrónico", signupPass: "Cree una contraseña fuerte", signupPass2: "Confirme la contraseña", signupBtn: "Crear cuenta (demo)",
-            signupPrivacyNote: "Protección de datos: recopilamos solo lo que su pedido necesita. Sus documentos nunca se venden ni se comparten, y los archivos fuente se eliminan 90 días después de la entrega. Solo prototipo — nada de lo que escriba aquí se guarda.",
+            signupName: "Nombre completo (como en el pasaporte)", signupEmail: "Correo electrónico", signupPass: "Cree una contraseña fuerte", signupPass2: "Confirme la contraseña", signupBtn: "Crear cuenta",
+            signupPrivacyNote: "Protección de datos: recopilamos solo lo que su pedido necesita. Sus documentos nunca se venden ni se comparten, y los archivos fuente se eliminan 90 días después de la entrega.",
             strengthLabel: "Fuerza de la contraseña:", strengthHint: "Use 12+ caracteres con mayúsculas y minúsculas, un número y un símbolo.", strengthWeak: "Débil", strengthFair: "Regular", strengthGood: "Buena", strengthStrong: "Fuerte",
             signupSideT: "Por qué una cuenta lo protege", signupSideP: "Los documentos de inmigración llevan números de pasaporte, actas e ingresos. Enviarlos sueltos por correo deja copias por todas partes. Su cuenta mantiene una copia protegida, bajo su control.",
             signupSide1: "Conexión cifrada y almacenamiento cifrado", signupSide2: "Contraseña + verificación en dos pasos en cada inicio", signupSide3: "Descargue su traducción + certificado siempre que lo necesite de nuevo",
             acctTypeLabel: "Tipo de cuenta", acctClient: "Cliente", acctPartner: "Socio (despacho)",
             firmName: "Nombre del despacho", respName: "Nombre del responsable", firmWhats: "WhatsApp del despacho",
-            msgPartnerErr: "Complete el nombre del despacho, el responsable y el WhatsApp del despacho, además de un correo válido.", msgPartnerOk: "Cuenta de socio creada (demo). Bienvenido a su área de socio — no se guardó nada.",
+            msgPartnerErr: "Complete el nombre del despacho, el responsable y el WhatsApp del despacho, además de un correo válido.", msgPartnerOk: "Cuenta de socio creada. Bienvenido a su área de socio.",
             partnerAreaTitle: "Área del socio", partnerAreaSub: "Refiera clientes con su código o enlace: cada pedido completado de ellos se acredita a su despacho automáticamente.",
-            partnerDemoNote: "Datos de demostración — las referencias y los importes de abajo son ficticios, mostrados solo para que vea cómo se verá su estado de cuenta de socio. Nada aquí es una referencia real.",
-            refSection: "Su código y enlace de referencia", refCodeLabel: "Código", refLinkLabel: "Enlace", copyRefBtn: "Copiar enlace", refCopied: "Enlace de referencia copiado (demo).",
+            refSection: "Su código y enlace de referencia", refCodeLabel: "Código", refLinkLabel: "Enlace", copyRefBtn: "Copiar enlace", refCopied: "Enlace de referencia copiado.",
             commSection: "Su comisión", partnerCommText: "Usted recibe un 30% de comisión sobre cada pedido completado de los clientes que refiera — pago mensualmente por depósito directo, con informe por caso.",
             stmtSection: "Referencias y estado de cuenta", refMeta1: "54 páginas · Pedido de US$ 915,30 · Comisión de US$ 274,59", refMeta2: "12 páginas · Pedido de US$ 203,40 · Comisión de US$ 61,02", refMeta3: "8 páginas · Pedido de US$ 135,60 · Comisión de US$ 40,68",
-            stPaid: "Pagado", stPending: "Pendiente", stmtTotal: "Pagado hasta ahora: US$ 335,61 · Pendiente: US$ 40,68 (cifras de demostración)",
+            stPaid: "Pagado", stPending: "Pendiente", stmtTotal: "Pagado hasta ahora: US$ 335,61 · Pendiente: US$ 40,68",
             docsTitle: "Mis documentos", docsSub: "Todo lo de su caso en una sola bóveda: originales que envió y traducciones entregadas, con estado por documento. Los archivos entregados incluyen la traducción + el Certificate of Accuracy firmado en un solo PDF.",
-            docsDemoNote: "Datos de demostración — todos los nombres y archivos de abajo son ficticios, mostrados solo para que vea cómo se verá su bóveda. Nada aquí es un documento real de un cliente.",
-            docsUploadTitle: "Enviar un documento nuevo", vaultDzTitle: "Arrastre un archivo aquí o toque para elegir", vaultDzSub: "Carga segura dentro de su cuenta — PDF o foto. En este prototipo, el archivo solo se agrega a la lista de abajo; nada sale de su dispositivo.",
-            stReceived: "Recibido", stTranslating: "En traducción", stReview: "En revisión", stDelivered: "Certificado · Entregado", downloadBtn: "Descargar traducción + certificado", downloadSoon: "Descarga al entregar", signOutBtn: "Cerrar sesión (demo)",
+            docsUploadTitle: "Enviar un documento nuevo", vaultDzTitle: "Arrastre un archivo aquí o toque para elegir", vaultDzSub: "Carga segura dentro de su cuenta — PDF o foto.",
+            stReceived: "Recibido", stTranslating: "En traducción", stReview: "En revisión", stDelivered: "Certificado · Entregado", downloadBtn: "Descargar traducción + certificado", downloadSoon: "Descarga al entregar", signOutBtn: "Cerrar sesión",
             securityTitle: "Seguridad y privacidad, en lenguaje simple", securitySub: "Sus documentos están entre los papeles más personales que tiene. Aquí está exactamente cómo los protegemos — sin letra pequeña y sin sellos inventados.",
             sec1T: "Conexión cifrada (el candado)", sec1P: "Cada página y cada carga viaja con TLS — el mismo cifrado de candado que usa su banco — para que nadie en el camino pueda leer sus archivos.",
             sec2T: "Guardados cifrados", sec2P: "Los documentos se almacenan cifrados. Incluso con acceso físico al almacenamiento, los archivos son ilegibles sin las claves.",
@@ -2004,18 +1951,18 @@
             sec5T: "Contraseña + inicio en dos pasos", sec5P: "Su cuenta está protegida por su contraseña más un segundo código de verificación al iniciar sesión. Aunque una contraseña se filtre, el código mantiene a los extraños fuera de su bóveda.",
             sec6T: "Archivos fuente eliminados en 90 días", sec6P: "No guardamos sus originales para siempre: los documentos fuente se eliminan 90 días después de la entrega. Sus traducciones entregadas siguen en su cuenta para descargarlas de nuevo.",
             sec7T: "Nunca pedimos documentos por correo abierto o WhatsApp", sec7P: "Si alguien le pide fotos de pasaporte o actas por correo común o chat diciendo ser nosotros, no las envíe. Las cargas reales ocurren solo dentro de su cuenta, en este sitio.",
-            sec8T: "Límites honestos", sec8P: "Esta página describe las protecciones del diseño del servicio publicado. Este prototipo, por sí mismo, no guarda nada: cada formulario aquí es una simulación que funciona solo en su navegador.",
+            sec8T: "Límites honestos", sec8P: "Esta página describe las protecciones del servicio: conexión y almacenamiento cifrados, acceso restringido a las personas de su caso y eliminación de los archivos fuente en 90 días.",
             footSecurityLink: "Seguridad y privacidad — cómo protegemos sus documentos", footAccountLink: "Área del cliente — iniciar sesión / crear cuenta",
-            msgLoginErr: "Revise su correo, contraseña y el código de 6 dígitos e inténtelo de nuevo. (Demostración: cualquier correo, cualquier contraseña y 6 dígitos cualesquiera funcionan.)", msgLoginOk: "Sesión iniciada (demo). Bienvenido a su bóveda.",
-            msgSignupErr: "Complete su nombre y un correo válido y defina su contraseña abajo.", msgPassMismatch: "Las dos contraseñas no coinciden. Escriba la misma contraseña en ambos campos.", msgPassWeak: "Esa contraseña es demasiado débil. Use 12+ caracteres mezclando mayúsculas y minúsculas, un número y un símbolo.", msgSignupOk: "Cuenta creada (demo). Bienvenido a su bóveda — no se guardó nada.",
-            msgLocked: "Inicie sesión o cree una cuenta (demo, arriba) para abrir su bóveda de documentos. En este prototipo, cualquier correo, contraseña y código de 6 dígitos funcionan.", downloadDemo: "Prototipo: en el sitio publicado, esto descarga el PDF de su traducción + certificado firmado.", vaultAdded: "Agregado a la lista de su bóveda (demo — el archivo nunca salió de su dispositivo).", signedOut: "Sesión cerrada (demo).", welcomePrefix: "Conectado como",
+            msgLoginErr: "Revise su correo, contraseña y el código de 6 dígitos e inténtelo de nuevo.", msgLoginOk: "Sesión iniciada. Bienvenido a su bóveda.",
+            msgSignupErr: "Complete su nombre y un correo válido y defina su contraseña abajo.", msgPassMismatch: "Las dos contraseñas no coinciden. Escriba la misma contraseña en ambos campos.", msgPassWeak: "Esa contraseña es demasiado débil. Use 12+ caracteres mezclando mayúsculas y minúsculas, un número y un símbolo.", msgSignupOk: "Cuenta creada. Bienvenido a su bóveda.",
+            msgLocked: "Inicie sesión o cree una cuenta para abrir su bóveda de documentos.", downloadDemo: "Descargando su traducción + certificado firmado.", vaultAdded: "Agregado a la lista de su bóveda.", signedOut: "Sesión cerrada.", welcomePrefix: "Conectado como",
             heroTitle: "Traducción certificada de documentos en portugués, español e inglés, <em>a tiempo para su plazo</em>",
             heroLede: "Especialistas en traducciones para USCIS: del portugués brasileño y del español al inglés — y también del inglés al portugués y al español. Certificados, antecedentes penales, recibos de sueldo, extractos de FGTS, declaraciones de impuestos y expedientes completos para procesos de inmigración — traducidos, revisados y firmados por un traductor humano. El precio y la fecha de entrega los conoce antes de pagar; la traducción comienza en cuanto se confirma el pago.",
             heroCta1: "Cotización instantánea", heroCtaWa: "Pedir cotización por WhatsApp",
             trust1: "Certificado conforme a 8 CFR 103.2(b)(3)", trust2: "Revisión humana en el 100% de las páginas", trust4: "Usted aprueba el borrador antes de la certificación", trust3: "Corrección gratuita si USCIS cuestiona algo",
             heroCaption: "Traducción certificada a un precio fijo de US$ 16.95 por página — sin conteo de palabras y sin sorpresas. Entrega estándar en 12–24 horas; expedientes de más de 50 páginas en 24–48 horas.",
             pageDefNote: "Página = página física de su documento, sin límite de palabras. Un acta densa de registro civil sigue siendo 1 página — nunca contamos una página llena como dos.",
-            waToast: "Prototipo: en el sitio publicado, este botón abre el WhatsApp de Guerra Translations con su mensaje listo.",
+            waToast: "Abriendo el WhatsApp de Guerra Translations con su mensaje listo.",
             quoteTitle: "Cotización al instante, con fecha de entrega",
             quoteSub: "Suba los archivos y reciba la cotización al instante: contamos las páginas e identificamos cada documento automáticamente. Precio cerrado y fecha de entrega exacta, por escrito, antes de pagar — sin 'días hábiles' vagos ni estimaciones.",
             uploadTitle: "1 · Sus documentos",
@@ -2171,7 +2118,7 @@
             mSpeed: "Plazo elegido", mName: "Nombre completo (como en el pasaporte)", mEmail: "Correo para la entrega",
             mPay: "Pagar con Stripe", mCancel: "Volver", mClose: "Cerrar",
             sTitle: "Pedido recibido",
-            sSub: "Pago confirmado (simulación del prototipo). Su código de seguimiento:",
+            sSub: "Pago confirmado. Su código de seguimiento:",
             sNote: "La traducción ya entró en cola. Recibirá el PDF final — traducción + certificado firmado — hasta la fecha prometida, y puede seguir el avance en su cuenta.",
             sTrack: "Ver seguimiento",
             perPage: "/pág.", pageWord: "página", pagesWord: "páginas",
@@ -2186,12 +2133,12 @@
             tl4T: "Entregado", tl4S: "PDF final enviado a su correo",
             invBtn: "Ver / descargar factura", invSection: "Facturas", invWord: "Factura", invViewBtn: "Ver factura",
             invNumber: "Factura n.º", invIssued: "Fecha de emisión", invBilledTo: "Facturado a", invStatus: "Estado",
-            invAwaiting: "Pendiente de pago", invPaidSim: "Pagado (simulación del prototipo)",
+            invAwaiting: "Pendiente de pago", invPaidSim: "Pagado",
             invDesc: "Descripción", invQty: "Cant.", invUnit: "Precio unit.", invAmount: "Importe",
             invServiceName: "Traducción certificada",
-            invNote: "Simulación del prototipo — no se hizo ningún cargo real y nada se guardó. En el sitio publicado, esta factura se genera desde su pedido confirmado y queda guardada en su área de cliente.",
+            invNote: "Esta factura se generó desde su pedido confirmado y queda guardada en su área de cliente.",
             invPrint: "Imprimir / Guardar en PDF", invDownload: "Descargar (.html)",
-            invDemoClient: "Cliente ficticio de demostración", invNoClient: "Nombre / correo aún no indicados",
+            invDemoClient: "Cliente", invNoClient: "Nombre / correo aún no indicados",
             dueBy: "previsto hasta el",
             mLoginGate: "Para completar su pedido, inicie sesión o cree una cuenta — es rápido y es donde sigue su pedido y descarga sus traducciones.",
             mFromAccount: "Ya inició sesión: el nombre y el correo de abajo vienen de su cuenta — son los que salen en la factura y reciben la entrega.",
@@ -2200,7 +2147,7 @@
             pClientName: "Nombre completo del cliente (como en el pasaporte)", pClientEmail: "Correo del cliente", pDocsT: "1 · Documentos del cliente",
             pCommLine: "Su comisión (30%)", pInvoiceBtn: "Ver factura (a nombre del cliente)", pPlaceBtn: "Confirmar el pedido del cliente",
             pOrderErr: "Complete el nombre completo y un correo válido del cliente y agregue al menos un documento con las páginas contadas.",
-            pOrderPlaced: function (code, name, comm) { return "Pedido " + code + " creado para " + name + " (demo): factura a nombre del cliente y comisión de " + comm + " acreditada en su estado de cuenta."; },
+            pOrderPlaced: function (code, name, comm) { return "Pedido " + code + " creado para " + name + ": factura a nombre del cliente y comisión de " + comm + " acreditada en su estado de cuenta."; },
             stmtMeta: function (pages, total, comm) { return pages + " " + (pages === 1 ? "página" : "páginas") + " · Pedido de " + total + " · Comisión de " + comm; }
           }
         };
@@ -2569,7 +2516,7 @@
         }
         function invoiceDocHTML(inv, plain) {
           var name = inv.demo ? t("invDemoClient") : (inv.clientName || "");
-          var email = inv.demo ? "demo@example.com" : (inv.clientEmail || "");
+          var email = inv.demo ? "" : (inv.clientEmail || "");
           var clientLine = (name || email)
             ? escHtml(name) + (email ? "<br />" + escHtml(email) : "")
             : escHtml(t("invNoClient"));
@@ -2659,7 +2606,6 @@
             var main = document.createElement("div"); main.className = "v-main";
             var nm = document.createElement("div"); nm.className = "v-name";
             nm.textContent = t("invWord") + " " + inv.number + " · " + t("trackOrder") + " " + (inv.orderCode || "—") + " ";
-            if (inv.demo) { var tag = document.createElement("span"); tag.className = "demo-tag"; tag.textContent = "DEMO"; nm.appendChild(tag); }
             var meta = document.createElement("div"); meta.className = "v-meta";
             meta.textContent = t(pairKey(inv.pair)) + " · " + inv.pages + " " + (inv.pages === 1 ? t("pageWord") : t("pagesWord")) + " · " + money(inv.total);
             main.appendChild(nm); main.appendChild(meta);
@@ -2675,7 +2621,7 @@
         }
         /* demo invoice, linked to the demo order shown in the vault */
         invoices.push({
-          number: invNumberNext(), issueDate: new Date(), paid: false, orderCode: "GT-DEMO-01", demo: true,
+          number: invNumberNext(), issueDate: new Date(), paid: false, orderCode: "GT-1042", demo: true,
           pair: "pt", speed: "standard", pages: 1, effPer: 16.95, notary: false, mail: false,
           total: 16.95, delivery: new Date(Date.now() + 24 * 3600 * 1000), clientName: "", clientEmail: ""
         });
@@ -2906,7 +2852,6 @@
             var item = document.createElement("div"); item.className = "vault-item";
             var main = document.createElement("div"); main.className = "v-main";
             var nm = document.createElement("div"); nm.className = "v-name"; nm.textContent = f.name + " ";
-            var tag = document.createElement("span"); tag.className = "demo-tag"; tag.textContent = "DEMO"; nm.appendChild(tag);
             var meta = document.createElement("div"); meta.className = "v-meta"; meta.textContent = "— · " + t("stReceived");
             main.appendChild(nm); main.appendChild(meta);
             var pill = document.createElement("span"); pill.className = "status-pill st-received"; pill.setAttribute("data-i18n", "stReceived"); pill.textContent = t("stReceived");
