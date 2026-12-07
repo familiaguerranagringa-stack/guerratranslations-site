@@ -422,9 +422,19 @@
       .b2b-extra { margin-top: 14px; }
 
       /* ---------- security + client area ---------- */
-      .sec-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-      .sec-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; }
-      .sec-badge svg { width: 14px; height: 14px; flex: none; color: var(--green-dark); }
+      .sec-badges { display: flex; flex-wrap: nowrap; gap: 6px; margin-top: 12px; }
+      .sec-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; white-space: nowrap; flex: none; }
+      .sec-badge svg { width: 13px; height: 13px; flex: none; color: var(--green-dark); }
+      @media (min-width: 641px) and (max-width: 1120px) {
+        .sec-badge { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 4px; font-size: 10.5px; line-height: 1.3; text-align: center; padding: 6px 6px; border-radius: 14px; }
+        .sec-badge > span { white-space: normal; overflow-wrap: anywhere; }
+      }
+      @media (max-width: 640px) {
+        .sec-badges { gap: 5px; }
+        .sec-badge { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 4px; font-size: 9.5px; line-height: 1.3; text-align: center; padding: 6px 5px; border-radius: 14px; }
+        .sec-badge > span { white-space: normal; overflow-wrap: anywhere; }
+        .sec-badge svg { width: 12px; height: 12px; }
+      }
       .privacy-note { font-size: 13px; color: var(--muted); margin: 10px 0 0; display: flex; gap: 8px; align-items: flex-start; }
       .privacy-note svg { width: 15px; height: 15px; flex: none; margin-top: 2px; color: var(--green-dark); }
       .auth-actions { display: flex; gap: 6px; margin-left: 6px; align-items: center; }
@@ -552,10 +562,10 @@
           </span>
         </a>
         <nav class="topnav">
-          <a class="navlink" href="#orcamento" data-i18n="navQuote">Orçamento</a>
+          <a class="navlink" href="#top" data-i18n="navHome">Início</a>
           <a class="navlink" href="#precos" data-i18n="navPrices">Preços</a>
-          <a class="navlink" href="#rfe" data-i18n="navRfe">RFE</a>
           <a class="navlink" href="#escritorios" data-i18n="navFirms">Parceiros</a>
+          <a class="navlink" href="#rfe" data-i18n="navRfe">RFE</a>
           <a class="navlink" href="#acompanhar" data-i18n="navTrack">Pedidos</a>
           <a class="navlink" href="#seguranca" data-i18n="navSecurity">Segurança</a>
           <a class="navlink" href="#faq" data-i18n="navFaq">Perguntas</a>
@@ -700,7 +710,7 @@
                 <label>
                   <input type="checkbox" id="addonMail" />
                   <span style="flex:1">
-                    <span class="seg-title"><span data-i18n="addonMail">Cópia física pelo correio (USPS)</span><span class="price">+US$ 9,95</span></span>
+                    <span class="seg-title"><span data-i18n="addonMail">Cópia física pelo correio (USPS)</span><span class="price">+US$ 19,95</span></span>
                     <span class="seg-sub" data-i18n="addonMailSub">Impressa e enviada para endereço nos EUA</span>
                   </span>
                 </label>
@@ -765,7 +775,7 @@
                   <tr><td data-i18n="priceR2">Rush 6h (até 10 páginas)</td><td class="num">US$ 24,95/pág. total</td><td>6h</td></tr>
                   <tr><td data-i18n="priceR3">Super Rush · faixa RFE (até 3 páginas)</td><td class="num">US$ 34,95/pág. total</td><td>2h</td></tr>
                   <tr><td data-i18n="priceR4">Notarização (por pedido)</td><td class="num">US$ 25,00</td><td>—</td></tr>
-                  <tr><td data-i18n="priceR5">Cópia física enviada (USPS)</td><td class="num">US$ 9,95</td><td>—</td></tr>
+                  <tr><td data-i18n="priceR5">Cópia física enviada (USPS)</td><td class="num">US$ 19,95</td><td>—</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1254,7 +1264,7 @@
                     <label>
                       <input type="checkbox" id="pAddonMail" />
                       <span style="flex:1">
-                        <span class="seg-title"><span data-i18n="addonMail">Printed copy by mail (USPS)</span><span class="price">+US$ 9,95</span></span>
+                        <span class="seg-title"><span data-i18n="addonMail">Printed copy by mail (USPS)</span><span class="price">+US$ 19,95</span></span>
                         <span class="seg-sub" data-i18n="addonMailSub">Printed and mailed to a US address</span>
                       </span>
                     </label>
@@ -1494,7 +1504,7 @@
         var I18N = {
           pt: {
             protoBadge: "Protótipo",
-            navQuote: "Orçamento", navPrices: "Preços", navRfe: "RFE", navFirms: "Parceiros", navTrack: "Pedidos", navFaq: "Perguntas",
+            navHome: "Início", navPrices: "Preços", navRfe: "RFE", navFirms: "Parceiros", navTrack: "Pedidos", navFaq: "Perguntas",
             navLogin: "Entrar", navSignup: "Criar conta", navSecurity: "Segurança",
             badgeSecureUpload: "Upload seguro", badgeEncrypted: "Documentos criptografados", badgePrivate: "Acesso só seu e do seu tradutor",
             uploadPrivacyNote: "Proteção dos seus dados: envie documentos sensíveis somente pela sua conta, com conexão criptografada. Nunca pedimos documentos por e-mail aberto ou WhatsApp.",
@@ -1735,7 +1745,7 @@
           },
           en: {
             protoBadge: "Prototype",
-            navQuote: "Quote", navPrices: "Pricing", navRfe: "RFE", navFirms: "Partners", navTrack: "Orders", navFaq: "FAQ",
+            navHome: "Home", navPrices: "Pricing", navRfe: "RFE", navFirms: "Partners", navTrack: "Orders", navFaq: "FAQ",
             navLogin: "Sign in", navSignup: "Create account", navSecurity: "Security",
             badgeSecureUpload: "Secure upload", badgeEncrypted: "Encrypted documents", badgePrivate: "Only you and your translator",
             uploadPrivacyNote: "Protecting your data: send sensitive documents only through your account, over an encrypted connection. We never ask for documents by open e-mail or WhatsApp.",
@@ -1976,7 +1986,7 @@
           }          ,
           es: {
             protoBadge: "Prototipo",
-            navQuote: "Cotización", navPrices: "Precios", navRfe: "RFE", navFirms: "Socios", navTrack: "Pedidos", navFaq: "Preguntas",
+            navHome: "Inicio", navPrices: "Precios", navRfe: "RFE", navFirms: "Socios", navTrack: "Pedidos", navFaq: "Preguntas",
             navLogin: "Iniciar sesión", navSignup: "Crear cuenta", navSecurity: "Seguridad",
             badgeSecureUpload: "Carga segura", badgeEncrypted: "Documentos cifrados", badgePrivate: "Solo usted y su traductor",
             uploadPrivacyNote: "Protección de sus datos: envíe documentos sensibles solo desde su cuenta, con conexión cifrada. Nunca pedimos documentos por correo abierto o WhatsApp.",
@@ -2280,7 +2290,7 @@
           var pair = pairEl ? pairEl.value : "pt";
           var extras = 0;
           if (document.getElementById("addonNotary").checked) extras += 25;
-          if (document.getElementById("addonMail").checked) extras += 9.95;
+          if (document.getElementById("addonMail").checked) extras += 19.95;
           var per = tierFor(pages);
           var rushPer = speed === "rush" ? 8 : speed === "superrush" ? 18 : 0; /* totals: 24.95 / 34.95 per page */
           var base = per * pages;
@@ -2621,7 +2631,7 @@
           var desc = t("invServiceName") + " — " + t(pairKey(inv.pair)) + " · " + t("speedNames")[inv.speed];
           rows += "<tr><td>" + escHtml(desc) + "</td><td class=\"num\">" + inv.pages + "</td><td class=\"num\">" + money(inv.effPer) + "</td><td class=\"num\">" + money(inv.effPer * inv.pages) + "</td></tr>";
           if (inv.notary) rows += "<tr><td>" + escHtml(t("addonNotary")) + "</td><td class=\"num\">1</td><td class=\"num\">" + money(25) + "</td><td class=\"num\">" + money(25) + "</td></tr>";
-          if (inv.mail) rows += "<tr><td>" + escHtml(t("addonMail")) + "</td><td class=\"num\">1</td><td class=\"num\">" + money(9.95) + "</td><td class=\"num\">" + money(9.95) + "</td></tr>";
+          if (inv.mail) rows += "<tr><td>" + escHtml(t("addonMail")) + "</td><td class=\"num\">1</td><td class=\"num\">" + money(19.95) + "</td><td class=\"num\">" + money(19.95) + "</td></tr>";
           var docsHtml = "";
           if (inv.docs && inv.docs.length) {
             var docTypes = t("docTypes") || {};
@@ -2978,7 +2988,7 @@
           var pair = pairEl ? pairEl.value : "pt";
           var extras = 0;
           if (document.getElementById("pAddonNotary").checked) extras += 25;
-          if (document.getElementById("pAddonMail").checked) extras += 9.95;
+          if (document.getElementById("pAddonMail").checked) extras += 19.95;
           var effPer = effPerFor(speed);
           var total = effPer * pages + extras;
           return { pages: pages, speed: speed, pair: pair, effPer: effPer, extras: extras, total: total, delivery: new Date(Date.now() + hoursFor(pages, speed) * 3600 * 1000) };
