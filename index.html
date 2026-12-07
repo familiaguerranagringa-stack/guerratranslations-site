@@ -94,6 +94,7 @@
         padding: 8px 10px; border-radius: 8px; display: inline-flex; align-items: center; min-height: 36px;
       }
       .topnav a:hover { background: var(--surface-2); color: var(--ink); }
+      .topnav a.navlink { text-transform: uppercase; letter-spacing: 0.03em; }
       .lang-toggle {
         display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-left: 8px;
       }
@@ -537,12 +538,11 @@
             <span class="brand-sub">Certified Translations · EN · PT · ES</span>
           </span>
         </a>
-        <span class="proto-badge" data-i18n="protoBadge">Protótipo</span>
         <nav class="topnav">
           <a class="navlink" href="#orcamento" data-i18n="navQuote">Orçamento</a>
           <a class="navlink" href="#precos" data-i18n="navPrices">Preços</a>
           <a class="navlink" href="#rfe" data-i18n="navRfe">RFE</a>
-          <a class="navlink" href="#escritorios" data-i18n="navFirms">Para escritórios</a>
+          <a class="navlink" href="#escritorios" data-i18n="navFirms">Parceiros</a>
           <a class="navlink" href="#acompanhar" data-i18n="navTrack">Acompanhar pedido</a>
           <a class="navlink" href="#seguranca" data-i18n="navSecurity">Segurança</a>
           <a class="navlink" href="#faq" data-i18n="navFaq">Perguntas</a>
@@ -1286,7 +1286,7 @@
         var I18N = {
           pt: {
             protoBadge: "Protótipo",
-            navQuote: "Orçamento", navPrices: "Preços", navRfe: "RFE", navFirms: "Para escritórios", navTrack: "Acompanhar pedido", navFaq: "Perguntas",
+            navQuote: "Orçamento", navPrices: "Preços", navRfe: "RFE", navFirms: "Parceiros", navTrack: "Acompanhar pedido", navFaq: "Perguntas",
             navLogin: "Entrar", navSignup: "Criar conta", navSecurity: "Segurança",
             badgeSecureUpload: "Upload seguro", badgeEncrypted: "Documentos criptografados", badgePrivate: "Acesso só seu e do seu tradutor",
             uploadPrivacyNote: "Proteção dos seus dados: envie documentos sensíveis somente pela sua conta, com conexão criptografada. Nunca pedimos documentos por e-mail aberto ou WhatsApp.",
@@ -1512,7 +1512,7 @@
           },
           en: {
             protoBadge: "Prototype",
-            navQuote: "Quote", navPrices: "Pricing", navRfe: "RFE", navFirms: "For law firms", navTrack: "Track order", navFaq: "FAQ",
+            navQuote: "Quote", navPrices: "Pricing", navRfe: "RFE", navFirms: "Partners", navTrack: "Track order", navFaq: "FAQ",
             navLogin: "Sign in", navSignup: "Create account", navSecurity: "Security",
             badgeSecureUpload: "Secure upload", badgeEncrypted: "Encrypted documents", badgePrivate: "Only you and your translator",
             uploadPrivacyNote: "Protecting your data: send sensitive documents only through your account, over an encrypted connection. We never ask for documents by open e-mail or WhatsApp.",
@@ -1738,7 +1738,7 @@
           }          ,
           es: {
             protoBadge: "Prototipo",
-            navQuote: "Cotización", navPrices: "Precios", navRfe: "RFE", navFirms: "Para bufetes", navTrack: "Seguir pedido", navFaq: "Preguntas",
+            navQuote: "Cotización", navPrices: "Precios", navRfe: "RFE", navFirms: "Socios", navTrack: "Seguir pedido", navFaq: "Preguntas",
             navLogin: "Iniciar sesión", navSignup: "Crear cuenta", navSecurity: "Seguridad",
             badgeSecureUpload: "Carga segura", badgeEncrypted: "Documentos cifrados", badgePrivate: "Solo usted y su traductor",
             uploadPrivacyNote: "Protección de sus datos: envíe documentos sensibles solo desde su cuenta, con conexión cifrada. Nunca pedimos documentos por correo abierto o WhatsApp.",
@@ -2275,7 +2275,7 @@
         }
 
         /* ============ invoice (prototype simulation — generated in-session, nothing saved or charged) ============ */
-        var invoiceSeq = 0;
+        var invoiceSeq = 1046;
         var invoices = [];
         var pendingInvoice = null;
         var shownInvoice = null;
