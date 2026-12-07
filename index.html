@@ -273,8 +273,6 @@
       .b2b-card .big small { font-size: 14px; color: #bcd2e6; }
       .b2b-rows { border-top: 1px solid rgba(255,255,255,.2); margin-top: 16px; }
       .b2b-rows .sum-row { color: #dbe7f2; }
-      .example-box { margin-top: 18px; background: var(--gold-soft); border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent); border-radius: 12px; padding: 16px 18px; font-size: 14.5px; }
-      .example-box strong { color: var(--ink); }
 
       /* ---------- documents ---------- */
       .doc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -388,8 +386,6 @@
       .pkg .pkg-price .from { font-size: 12px; color: var(--muted); display: block; }
       .pkg .pkg-price .val { font-family: "IBM Plex Mono", monospace; font-size: 21px; font-weight: 600; }
       .src-note { font-size: 12.5px; color: var(--muted); margin-top: 14px; }
-      .bench { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; font-size: 14px; color: var(--ink-soft); }
-      .bench strong { color: var(--ink); }
       .rfe-band { background: var(--navy); color: #eaf2f9; }
       .rfe-band .sec-head h2 { color: #fff; }
       .rfe-band .sec-head p { color: #bcd2e6; }
@@ -421,9 +417,9 @@
       .sample-paper h4 { margin: 0 0 8px; font-size: 13px; letter-spacing: .08em; text-align: center; }
       .sample-paper p { margin: 0 0 7px; }
       .sample-paper .stamp { display: inline-block; border: 2px solid #1c3f77; color: #1c3f77; border-radius: 4px; padding: 2px 8px; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; font-weight: 600; transform: rotate(-4deg); margin-top: 6px; }
-      .b2b-extra { margin-top: 14px; }
       .guarantee-box { margin-top: 18px; background: var(--gold-soft); border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent); border-radius: 12px; padding: 16px 18px; font-size: 14.5px; color: var(--ink-soft); }
       .guarantee-box strong { color: var(--ink); }
+      .b2b-extra { margin-top: 14px; }
 
       /* ---------- security + client area ---------- */
       .sec-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
@@ -785,11 +781,8 @@
                   <div class="sum-row"><span data-i18n="b2bTrack">Acompanhamento</span><span data-i18n="b2bTrackV">Portal · status por caso</span></div>
                 </div>
               </div>
-              <div class="example-box" data-i18n-html="exampleBox"><strong>Exemplo real de dossiê:</strong> 54 páginas × US$ 16,95 flat = <strong>US$ 915,30 no varejo, entregue em 48h</strong>. Indicado por um escritório parceiro, esse pedido rende <strong>US$ 274,59 de comissão</strong> ao escritório (30%), paga no mês seguinte por depósito direto — sem o escritório tocar no documento. Serviços genéricos cobram US$ 1.347 pelo mesmo volume; tradutores locais chegam a prometer 15–25 dias úteis.</div>
             </div>
           </div>
-          <div class="bench" data-i18n-html="benchBox"><strong>Comparativo de mercado (levantamento de 07/12/2026, nos sites dos próprios serviços):</strong> o menor preço por página entre os concorrentes pesquisados é US$ 18,00 (USCIS Translations); o centro do mercado cobra US$ 24,50–24,99 (Languex US$ 24,50 · RushTranslate US$ 24,95 · CertTranslate US$ 24,95 · Translayte US$ 24,99) e o topo chega a US$ 29,97 (The Spanish Group). Notarização nesses serviços: US$ 19,95–20,00 por pedido; cópia física mais barata: US$ 12,00. Entrega padrão deles: 24h a 2 dias úteis. <strong>A Guerra Translations fica abaixo de todos no preço — US$ 16,95 flat — e entrega o padrão em 12–24h.</strong></div>
-          <div class="guarantee-box" data-i18n-html="guaranteeBox"><strong>Garantia, escrita do jeito honesto:</strong> se o USCIS rejeitar uma tradução nossa <strong>por motivo de tradução</strong>, corrigimos de graça; se a versão corrigida ainda for rejeitada, <strong>devolvemos 100% do valor da tradução</strong>. E a frase que nenhum concorrente sério deveria esconder: <strong>ninguém pode garantir a decisão do USCIS</strong> — quem garante é porque não leu o seu processo. Para acionar: basta a notificação de rejeição do órgão.</div>
         </div>
       </section>
 
@@ -1573,8 +1566,6 @@
             priceR1: "Preço flat — qualquer quantidade de páginas", priceT1: "12–24h até 10 págs. · 24–48h dossiês",
             priceR2: "Rush 6h (até 10 páginas)", priceR3: "Super Rush · faixa RFE (até 3 páginas)",
             priceR4: "Notarização (por pedido)", priceR5: "Cópia física enviada (USPS)",
-            benchBox: "<strong>Comparativo de mercado (levantamento de 07/12/2026, nos sites dos próprios serviços):</strong> o menor preço por página entre os concorrentes pesquisados é US$ 18,00 (USCIS Translations); o centro do mercado cobra US$ 24,50–24,99 (Languex US$ 24,50 · RushTranslate US$ 24,95 · CertTranslate US$ 24,95 · Translayte US$ 24,99) e o topo chega a US$ 29,97 (The Spanish Group). Notarização nesses serviços: US$ 19,95–20,00 por pedido; cópia física mais barata: US$ 12,00. Entrega padrão deles: 24h a 2 dias úteis. <strong>A Guerra Translations fica abaixo de todos no preço — US$ 16,95 flat — e entrega o padrão em 12–24h.</strong>",
-            guaranteeBox: "<strong>Garantia, escrita do jeito honesto:</strong> se o USCIS rejeitar uma tradução nossa <strong>por motivo de tradução</strong>, corrigimos de graça; se a versão corrigida ainda for rejeitada, <strong>devolvemos 100% do valor da tradução</strong>. E a frase que nenhum concorrente sério deveria esconder: <strong>ninguém pode garantir a decisão do USCIS</strong> — quem garante é porque não leu o seu processo. Para acionar: basta a notificação de rejeição do órgão.",
             checkTitle: "Você precisa de quê, exatamente?",
             checkSub: "Certificada, notarizada ou apostilada? Em menos de 2 minutos o verificador diz o que o seu caso exige — e quanto custa cada caminho. O USCIS, na maioria dos casos, exige só a certificada.",
             checkQ: "Onde a tradução vai ser usada?", checkHint: "Escolha o destino principal dos documentos.",
@@ -1594,7 +1585,6 @@
             b2bTitle: "Parceria para escritórios",
             b2bSub: "Escritórios parceiros recebem 30% de comissão sobre cada pedido concluído dos clientes que indicarem — paga mensalmente, direto em conta, com relatório por caso.",
             b2bPer: "de comissão por pedido concluído", b2bPay: "Pagamento da comissão", b2bPayV: "Mensal · depósito direto", b2bStmt: "Relatório", b2bStmtV: "Detalhado por caso", b2bTrack: "Acompanhamento", b2bTrackV: "Portal · status por caso",
-            exampleBox: "<strong>Exemplo real de dossiê:</strong> 54 páginas × US$ 16,95 flat = <strong>US$ 915,30 no varejo, entregue em 48h</strong>. Indicado por um escritório parceiro, esse pedido rende <strong>US$ 274,59 de comissão</strong> ao escritório (30%), paga no mês seguinte por depósito direto — sem o escritório tocar no documento. Serviços genéricos cobram US$ 1.347 pelo mesmo volume; tradutores locais chegam a prometer 15–25 dias úteis.",
             rfeTitle: "Recebeu um RFE? A tradução não pode ser o problema de novo",
             rfeSub: "Um RFE custa meses ao processo — e pode custar a taxa de protocolo inteira. A nossa faixa RFE foi desenhada para o seu deadline, não para a nossa conveniência.",
             rfeFeeBadge: "Taxa do USCIS em risco: US$ 1.440",
@@ -1817,8 +1807,6 @@
             priceR1: "Flat price — any page count", priceT1: "12–24h up to 10 pages · 24–48h dossiers",
             priceR2: "Rush 6h (up to 10 pages)", priceR3: "Super Rush · RFE lane (up to 3 pages)",
             priceR4: "Notarization (per order)", priceR5: "Printed copy mailed (USPS)",
-            benchBox: "<strong>Market comparison (surveyed 2026-12-07, on the services' own sites):</strong> the lowest per-page price among the competitors surveyed is US$ 18.00 (USCIS Translations); the market center charges US$ 24.50–24.99 (Languex US$ 24.50 · RushTranslate US$ 24.95 · CertTranslate US$ 24.95 · Translayte US$ 24.99) and the top reaches US$ 29.97 (The Spanish Group). Notarization at those services: US$ 19.95–20.00 per order; cheapest printed copy: US$ 12.00. Their standard delivery: 24 hours to 2 business days. <strong>Guerra Translations undercuts everyone on price — US$ 16.95 flat — and delivers standard orders in 12–24h.</strong>",
-            guaranteeBox: "<strong>The guarantee, written honestly:</strong> if USCIS rejects one of our translations <strong>for a translation-related reason</strong>, we revise it free; if the revised translation is still rejected, <strong>we refund 100% of the translation cost</strong>. And the sentence no serious competitor should hide: <strong>no one can guarantee a USCIS decision</strong>. To claim: just send us the agency's rejection notice.",
             checkTitle: "What exactly do you need?",
             checkSub: "Certified, notarized or apostilled? In under 2 minutes the checker tells you what your case requires — and what each path costs. For USCIS, in most cases, certified is all you need.",
             checkQ: "Where will the translation be used?", checkHint: "Choose the main destination of the documents.",
@@ -1838,7 +1826,6 @@
             b2bTitle: "Partnership for firms",
             b2bSub: "Partner firms earn a 30% commission on every completed order from clients they refer — paid monthly by direct deposit, with a per-case statement.",
             b2bPer: "commission on completed orders", b2bPay: "Commission payout", b2bPayV: "Monthly · direct deposit", b2bStmt: "Statement", b2bStmtV: "Per-case breakdown", b2bTrack: "Tracking", b2bTrackV: "Portal · per-case status",
-            exampleBox: "<strong>A real dossier example:</strong> 54 pages × US$ 16.95 flat = <strong>US$ 915.30 at retail, delivered in 48h</strong>. Referred by a partner firm, that order earns the firm <strong>US$ 274.59 in commission</strong> (30%), paid the following month by direct deposit — without the firm touching the document. Generic services charge US$ 1,347 for the same volume; local translators quote as long as 15–25 business days.",
             rfeTitle: "Got an RFE? The translation can't be the problem again",
             rfeSub: "An RFE costs a case months — and can cost the entire filing fee. Our RFE lane is built around your deadline, not our convenience.",
             rfeFeeBadge: "USCIS fee at risk: US$ 1,440",
@@ -2061,8 +2048,6 @@
             priceR1: "Precio flat — cualquier cantidad de páginas", priceT1: "12–24 h hasta 10 págs. · 24–48 h expedientes",
             priceR2: "Rush 6 h (hasta 10 páginas)", priceR3: "Super Rush · vía RFE (hasta 3 páginas)",
             priceR4: "Notarización (por pedido)", priceR5: "Copia física enviada (USPS)",
-            benchBox: "<strong>Comparativa de mercado (relevamiento del 07/12/2026, en los sitios de los propios servicios):</strong> el menor precio por página entre los competidores investigados es US$ 18,00 (USCIS Translations); el centro del mercado cobra US$ 24,50–24,99 (Languex US$ 24,50 · RushTranslate US$ 24,95 · CertTranslate US$ 24,95 · Translayte US$ 24,99) y el tope llega a US$ 29,97 (The Spanish Group). Notarización en esos servicios: US$ 19,95–20,00 por pedido; copia física más barata: US$ 12,00. Su entrega estándar: 24 h a 2 días hábiles. <strong>Guerra Translations queda por debajo de todos en precio — US$ 16,95 flat — y entrega el estándar en 12–24 h.</strong>",
-            guaranteeBox: "<strong>Garantía, escrita con honestidad:</strong> si USCIS rechaza una traducción nuestra <strong>por motivo de traducción</strong>, la corregimos gratis; si la versión corregida aún es rechazada, <strong>devolvemos el 100% del valor de la traducción</strong>. Y la frase que ningún competidor serio debería esconder: <strong>nadie puede garantizar la decisión de USCIS</strong>. Para activarla: basta la notificación de rechazo del organismo.",
             checkTitle: "¿Qué necesita exactamente?",
             checkSub: "¿Certificada, notarizada o apostillada? En menos de 2 minutos el verificador dice lo que su caso exige — y cuánto cuesta cada camino. Para USCIS, en la mayoría de los casos, basta la certificada.",
             checkQ: "¿Dónde se usará la traducción?", checkHint: "Elija el destino principal de los documentos.",
@@ -2082,7 +2067,6 @@
             b2bTitle: "Alianza para bufetes",
             b2bSub: "Los despachos asociados reciben una comisión del 30% sobre cada pedido completado de los clientes que refieran — pagada mensualmente por depósito directo, con un informe por caso.",
             b2bPer: "de comisión por pedido completado", b2bPay: "Pago de la comisión", b2bPayV: "Mensual · depósito directo", b2bStmt: "Informe", b2bStmtV: "Detallado por caso", b2bTrack: "Seguimiento", b2bTrackV: "Portal · estado por caso",
-            exampleBox: "<strong>Ejemplo real de expediente:</strong> 54 páginas × US$ 16,95 flat = <strong>US$ 915,30 al por menor, entregado en 48 h</strong>. Referido por un despacho asociado, ese pedido le rinde <strong>US$ 274,59 de comisión</strong> al despacho (30%), pagada al mes siguiente por depósito directo — sin que el despacho toque el documento. Los servicios genéricos cobran US$ 1.347 por el mismo volumen; traductores locales llegan a prometer 15–25 días hábiles.",
             rfeTitle: "¿Recibió un RFE? La traducción no puede ser el problema otra vez",
             rfeSub: "Un RFE cuesta meses al proceso — y puede costar la tarifa completa de presentación. Nuestra vía RFE está diseñada para su plazo, no para nuestra conveniencia.",
             rfeFeeBadge: "Tasa de USCIS en riesgo: US$ 1.440",
