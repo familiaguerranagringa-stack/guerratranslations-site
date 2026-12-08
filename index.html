@@ -260,6 +260,11 @@
       table.prices th, table.prices td { padding: 13px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
       table.prices thead th { font-size: 12.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--line); }
       table.prices td.num, table.prices th.num { text-align: right; font-family: "IBM Plex Mono", monospace; white-space: nowrap; }
+      @media (max-width: 560px) {
+        table.prices { font-size: 13.5px; }
+        table.prices th, table.prices td { padding: 10px 8px; }
+        table.prices td.num, table.prices th.num { white-space: normal; }
+      }
       table.prices tr.hl td { background: var(--green-soft); font-weight: 600; }
       .b2b-card { background: var(--navy); color: #eaf2f9; border-radius: var(--radius); padding: 26px; }
       .b2b-card h3 { margin: 0 0 8px; font-family: "Newsreader", serif; font-size: 24px; font-weight: 600; }
@@ -1031,7 +1036,7 @@
                 <span class="field-label" style="margin-top:0" data-i18n="acctTypeLabel">Account type</span>
                 <div class="auth-tabs type-toggle" role="group" aria-label="Account type">
                   <button type="button" data-acct-type="client" aria-pressed="true" data-i18n="acctClient">Client</button>
-                  <button type="button" data-acct-type="partner" aria-pressed="false" data-i18n="acctPartner">Partner (law firm)</button>
+                  <button type="button" data-acct-type="partner" aria-pressed="false" data-i18n="acctPartner">Partner</button>
                 </div>
                 <div class="field" id="clientNameField">
                   <label for="signupName" data-i18n="signupName">Full name (as in passport)</label>
@@ -1496,7 +1501,7 @@
             strengthLabel: "Força da senha:", strengthHint: "Use 12+ caracteres com maiúsculas e minúsculas, um número e um símbolo.", strengthWeak: "Fraca", strengthFair: "Razoável", strengthGood: "Boa", strengthStrong: "Forte",
             signupSideT: "Por que a conta protege você", signupSideP: "Documentos de imigração têm número de passaporte, certidões e renda. Mandar solto por e-mail espalha cópias por todo lado. Sua conta mantém uma cópia protegida, sob o seu controle.",
             signupSide1: "Conexão criptografada e armazenamento criptografado", signupSide2: "Sua senha protege toda entrada", signupSide3: "Baixe sua tradução + certificado sempre que precisar de novo",
-            acctTypeLabel: "Tipo de conta", acctClient: "Cliente", acctPartner: "Parceiro (escritório)",
+            acctTypeLabel: "Tipo de conta", acctClient: "Cliente", acctPartner: "Parceiro",
             firmName: "Nome do escritório", respName: "Nome do responsável",
             msgPartnerErr: "Preencha o nome do escritório e o responsável, além de um e-mail válido.", msgPartnerOk: "Conta de parceiro criada. Bem-vindo à área do parceiro.",
             partnerAreaTitle: "Área do parceiro", partnerAreaSub: "Indique clientes com seu código ou link: cada pedido concluído deles é creditado ao seu escritório automaticamente.",
@@ -1729,7 +1734,7 @@
             strengthLabel: "Password strength:", strengthHint: "Use 12+ characters with upper and lower case, a number and a symbol.", strengthWeak: "Weak", strengthFair: "Fair", strengthGood: "Good", strengthStrong: "Strong",
             signupSideT: "Why an account protects you", signupSideP: "Immigration documents carry passport numbers, birth records and income. Sending them loose by e-mail leaves copies everywhere. Your account keeps one protected copy, under your control.",
             signupSide1: "Encrypted connection and encrypted storage", signupSide2: "Your password protects every sign-in", signupSide3: "Download your translation + certificate whenever you need it again",
-            acctTypeLabel: "Account type", acctClient: "Client", acctPartner: "Partner (law firm)",
+            acctTypeLabel: "Account type", acctClient: "Client", acctPartner: "Partner",
             firmName: "Firm / office name", respName: "Name of the person in charge",
             msgPartnerErr: "Fill in the firm name and the person in charge, plus a valid e-mail.", msgPartnerOk: "Partner account created. Welcome to your partner area.",
             partnerAreaTitle: "Partner area", partnerAreaSub: "Refer clients with your code or link: every completed order they place is credited to your firm automatically.",
@@ -1962,7 +1967,7 @@
             strengthLabel: "Fuerza de la contraseña:", strengthHint: "Use 12+ caracteres con mayúsculas y minúsculas, un número y un símbolo.", strengthWeak: "Débil", strengthFair: "Regular", strengthGood: "Buena", strengthStrong: "Fuerte",
             signupSideT: "Por qué una cuenta lo protege", signupSideP: "Los documentos de inmigración llevan números de pasaporte, actas e ingresos. Enviarlos sueltos por correo deja copias por todas partes. Su cuenta mantiene una copia protegida, bajo su control.",
             signupSide1: "Conexión cifrada y almacenamiento cifrado", signupSide2: "Su contraseña protege cada inicio de sesión", signupSide3: "Descargue su traducción + certificado siempre que lo necesite de nuevo",
-            acctTypeLabel: "Tipo de cuenta", acctClient: "Cliente", acctPartner: "Socio (despacho)",
+            acctTypeLabel: "Tipo de cuenta", acctClient: "Cliente", acctPartner: "Socio",
             firmName: "Nombre del despacho", respName: "Nombre del responsable",
             msgPartnerErr: "Complete el nombre del despacho y el responsable, además de un correo válido.", msgPartnerOk: "Cuenta de socio creada. Bienvenido a su área de socio.",
             partnerAreaTitle: "Área del socio", partnerAreaSub: "Refiera clientes con su código o enlace: cada pedido completado de ellos se acredita a su despacho automáticamente.",
