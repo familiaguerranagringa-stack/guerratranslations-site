@@ -1095,18 +1095,7 @@
                 <span class="field-label" data-i18n="invSection">Invoices</span>
                 <div class="vault-list" id="vaultInvoices" style="margin-top:0"></div>
                 <div class="vault-list" id="vaultList"></div>
-                <p class="hint" id="vaultEmpty" data-i18n="docsEmpty" style="margin:10px 0 0">You don't have any orders or documents yet. Send your first document below.</p>
-                <span class="field-label" data-i18n="docsUploadTitle">Send a new document</span>
-                <div class="dropzone" id="vaultDrop" role="button" tabindex="0" aria-label="Send a new document">
-                  <div class="dz-title" data-i18n="vaultDzTitle">Drag a file here or tap to choose</div>
-                  <div class="dz-sub" data-i18n="vaultDzSub">Secure upload inside your account — PDF or photo.</div>
-                </div>
-                <input type="file" id="vaultFileInput" accept=".pdf,.jpg,.jpeg,.png,.webp" multiple hidden />
-                <div class="sec-badges">
-                  <span class="sec-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-i18n="badgeSecureUpload">Secure upload</span></span>
-                  <span class="sec-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="badgeEncrypted">Encrypted documents</span></span>
-                </div>
-                <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-i18n="uploadPrivacyNote">Data protection: send sensitive documents only through your account, over an encrypted connection. We never ask for documents by open e-mail or WhatsApp.</span></p>
+                <p class="hint" id="vaultEmpty" data-i18n="docsEmpty" style="margin:10px 0 0">You don't have any orders or documents yet. Use the New translation button above to send your first document.</p>
                 <button type="button" class="btn btn-ghost" id="signOutBtn" style="margin-top:16px" data-i18n="signOutBtn">Sign out</button>
               </div>
             </div>
@@ -1509,8 +1498,7 @@
             commSection: "Sua comissão", partnerCommText: "Você recebe 30% de comissão sobre cada pedido concluído dos seus clientes indicados — pagamento mensal por depósito direto, com relatório por caso.",
             stmtSection: "Indicações e extrato", stmtEmpty: "Nenhuma indicação ainda — os pedidos dos clientes que você indicar aparecem aqui, com a comissão de cada caso.",
             stPaid: "Pago", stPending: "Pendente",
-            docsTitle: "Meus documentos", docsSub: "Tudo do seu caso num cofre só: originais que você enviou e traduções entregues, com status por documento. Arquivos entregues incluem a tradução + o Certificate of Accuracy assinado num PDF só.", docsEmpty: "Você ainda não tem pedidos nem documentos. Envie seu primeiro documento abaixo.", invEmpty: "Você ainda não tem invoices.",
-            docsUploadTitle: "Enviar um novo documento", vaultDzTitle: "Arraste um arquivo aqui ou toque para escolher", vaultDzSub: "Upload seguro dentro da sua conta — PDF ou foto.",
+            docsTitle: "Meus documentos", docsSub: "Tudo do seu caso num cofre só: originais que você enviou e traduções entregues, com status por documento. Arquivos entregues incluem a tradução + o Certificate of Accuracy assinado num PDF só.", docsEmpty: "Você ainda não tem pedidos nem documentos. Use o botão Nova tradução acima para enviar seu primeiro documento.", invEmpty: "Você ainda não tem invoices.",
             stReceived: "Recebido", stTranslating: "Em tradução", stReview: "Em revisão", stDelivered: "Certificado · Entregue", downloadBtn: "Baixar tradução + certificado", downloadSoon: "Download ao entregar", signOutBtn: "Sair",
             securityTitle: "Segurança e privacidade, em linguagem simples", securitySub: "Seus documentos estão entre os papéis mais pessoais que você tem. Aqui está exatamente como protegemos eles — sem letra miúda e sem selos inventados.",
             sec1T: "Conexão criptografada (o cadeado)", sec1P: "Cada página e cada upload viaja com TLS — a mesma criptografia de cadeado do seu banco — para ninguém no caminho conseguir ler seus arquivos.",
@@ -1524,7 +1512,7 @@
             footSecurityLink: "Segurança e privacidade — como protegemos seus documentos", footAccountLink: "Área do cliente — entrar / criar conta",
             msgLoginErr: "Confira seu e-mail e sua senha e tente de novo.", msgLoginOk: "Entrada feita. Bem-vindo ao seu cofre.",
             msgSignupErr: "Preencha seu nome e um e-mail válido e defina sua senha abaixo.", msgPassMismatch: "As duas senhas não coincidem. Digite a mesma senha nos dois campos.", msgPassWeak: "Essa senha é fraca demais. Use 12+ caracteres misturando maiúsculas e minúsculas, um número e um símbolo.", msgSignupOk: "Conta criada. Bem-vindo ao seu cofre.",
-            msgLocked: "Entre ou crie uma conta para abrir seu cofre de documentos.", downloadDemo: "Baixando sua tradução + certificado assinado.", vaultAdded: "Adicionado à lista do seu cofre.", signedOut: "Você saiu.", apiNetworkErr: "Não conseguimos falar com o servidor. Verifique sua conexão e tente de novo — nada foi cobrado.", apiEmailExists: "Este e-mail já está cadastrado. Tente entrar com a sua senha.", apiOrderErr: "Não conseguimos criar o pedido no servidor. Nada foi cobrado — tente de novo.", apiUploadErr: "O envio do documento falhou. Verifique sua conexão e tente de novo.", welcomePrefix: "Conectado como",
+            msgLocked: "Entre ou crie uma conta para abrir seu cofre de documentos.", downloadDemo: "Baixando sua tradução + certificado assinado.", signedOut: "Você saiu.", apiNetworkErr: "Não conseguimos falar com o servidor. Verifique sua conexão e tente de novo — nada foi cobrado.", apiEmailExists: "Este e-mail já está cadastrado. Tente entrar com a sua senha.", apiOrderErr: "Não conseguimos criar o pedido no servidor. Nada foi cobrado — tente de novo.", apiUploadErr: "O envio do documento falhou. Verifique sua conexão e tente de novo.", welcomePrefix: "Conectado como",
             heroTitle: "Tradução certificada de documentos em português e espanhol, <em>no prazo do seu processo</em>",
             heroLede: "Especialistas em traduções para o USCIS: do português brasileiro e do espanhol para o inglês — e também do inglês para o português e o espanhol. Certidões, antecedentes criminais, holerites, extratos de FGTS, declarações de imposto de renda e dossiês completos para processos de imigração — traduzidos, revisados e assinados por tradutor humano. Preço e data de entrega você sabe antes de pagar; a tradução começa assim que o pagamento é confirmado.",
             heroCta1: "Orçamento instantâneo",
@@ -1742,8 +1730,7 @@
             commSection: "Your commission", partnerCommText: "You earn a 30% commission on every completed order from clients you refer — paid monthly by direct deposit, with a per-case statement.",
             stmtSection: "Referrals & statement", stmtEmpty: "No referrals yet — orders from clients you refer will appear here, with the commission for each case.",
             stPaid: "Paid", stPending: "Pending",
-            docsTitle: "My documents", docsSub: "Everything for your case in one vault: originals you sent and translations delivered, with status per document. Delivered files include the translation + signed Certificate of Accuracy in one PDF.", docsEmpty: "You don't have any orders or documents yet. Send your first document below.", invEmpty: "You don't have any invoices yet.",
-            docsUploadTitle: "Send a new document", vaultDzTitle: "Drag a file here or tap to choose", vaultDzSub: "Secure upload inside your account — PDF or photo.",
+            docsTitle: "My documents", docsSub: "Everything for your case in one vault: originals you sent and translations delivered, with status per document. Delivered files include the translation + signed Certificate of Accuracy in one PDF.", docsEmpty: "You don't have any orders or documents yet. Use the New translation button above to send your first document.", invEmpty: "You don't have any invoices yet.",
             stReceived: "Received", stTranslating: "In translation", stReview: "In review", stDelivered: "Certified · Delivered", downloadBtn: "Download translation + certificate", downloadSoon: "Download when delivered", signOutBtn: "Sign out",
             securityTitle: "Security & privacy, in plain language", securitySub: "Your documents are among the most personal papers you own. Here is exactly how we protect them — no fine print, no invented badges.",
             sec1T: "Encrypted connection (the padlock)", sec1P: "Every page and upload travels over TLS — the same padlock encryption your bank uses — so nobody in between can read your files in transit.",
@@ -1757,7 +1744,7 @@
             footSecurityLink: "Security & privacy — how we protect your documents", footAccountLink: "Client area — sign in / create account",
             msgLoginErr: "Check your e-mail and password, then try again.", msgLoginOk: "Signed in. Welcome to your vault.",
             msgSignupErr: "Fill in your name and a valid e-mail, then set your password below.", msgPassMismatch: "The two passwords do not match. Type the same password in both fields.", msgPassWeak: "That password is too weak. Use 12+ characters mixing upper and lower case, a number and a symbol.", msgSignupOk: "Account created. Welcome to your vault.",
-            msgLocked: "Sign in or create an account to open your document vault.", downloadDemo: "Downloading your translation + signed certificate.", vaultAdded: "Added to your vault list.", signedOut: "Signed out.", apiNetworkErr: "We could not reach the server. Check your connection and try again — nothing was charged.", apiEmailExists: "This e-mail is already registered. Try signing in instead.", apiOrderErr: "We could not create your order on the server. Nothing was charged — please try again.", apiUploadErr: "The document upload failed. Check your connection and try again.", welcomePrefix: "Signed in as",
+            msgLocked: "Sign in or create an account to open your document vault.", downloadDemo: "Downloading your translation + signed certificate.", signedOut: "Signed out.", apiNetworkErr: "We could not reach the server. Check your connection and try again — nothing was charged.", apiEmailExists: "This e-mail is already registered. Try signing in instead.", apiOrderErr: "We could not create your order on the server. Nothing was charged — please try again.", apiUploadErr: "The document upload failed. Check your connection and try again.", welcomePrefix: "Signed in as",
             heroTitle: "Certified translation of Portuguese and Spanish documents, <em>in time for your deadline</em>",
             heroLede: "Specialists in translations for USCIS: from Brazilian Portuguese and Spanish into English — and also from English into Portuguese and Spanish. Certificates, criminal background checks, pay stubs, FGTS statements, income tax returns and complete dossiers for immigration processes — translated, reviewed and signed by a human translator. You see the price and the delivery date before you pay; translation starts as soon as payment is confirmed.",
             heroCta1: "Instant quote",
@@ -1975,8 +1962,7 @@
             commSection: "Su comisión", partnerCommText: "Usted recibe un 30% de comisión sobre cada pedido completado de los clientes que refiera — pago mensualmente por depósito directo, con informe por caso.",
             stmtSection: "Referencias y estado de cuenta", stmtEmpty: "Aún no hay referencias — los pedidos de los clientes que refiera aparecerán aquí, con la comisión de cada caso.",
             stPaid: "Pagado", stPending: "Pendiente",
-            docsTitle: "Mis documentos", docsSub: "Todo lo de su caso en una sola bóveda: originales que envió y traducciones entregadas, con estado por documento. Los archivos entregados incluyen la traducción + el Certificate of Accuracy firmado en un solo PDF.", docsEmpty: "Aún no tiene pedidos ni documentos. Envíe su primer documento abajo.", invEmpty: "Aún no tiene facturas.",
-            docsUploadTitle: "Enviar un documento nuevo", vaultDzTitle: "Arrastre un archivo aquí o toque para elegir", vaultDzSub: "Carga segura dentro de su cuenta — PDF o foto.",
+            docsTitle: "Mis documentos", docsSub: "Todo lo de su caso en una sola bóveda: originales que envió y traducciones entregadas, con estado por documento. Los archivos entregados incluyen la traducción + el Certificate of Accuracy firmado en un solo PDF.", docsEmpty: "Aún no tiene pedidos ni documentos. Use el botón Nueva traducción arriba para enviar su primer documento.", invEmpty: "Aún no tiene facturas.",
             stReceived: "Recibido", stTranslating: "En traducción", stReview: "En revisión", stDelivered: "Certificado · Entregado", downloadBtn: "Descargar traducción + certificado", downloadSoon: "Descarga al entregar", signOutBtn: "Cerrar sesión",
             securityTitle: "Seguridad y privacidad, en lenguaje simple", securitySub: "Sus documentos están entre los papeles más personales que tiene. Aquí está exactamente cómo los protegemos — sin letra pequeña y sin sellos inventados.",
             sec1T: "Conexión cifrada (el candado)", sec1P: "Cada página y cada carga viaja con TLS — el mismo cifrado de candado que usa su banco — para que nadie en el camino pueda leer sus archivos.",
@@ -1990,7 +1976,7 @@
             footSecurityLink: "Seguridad y privacidad — cómo protegemos sus documentos", footAccountLink: "Área del cliente — iniciar sesión / crear cuenta",
             msgLoginErr: "Revise su correo y su contraseña e inténtelo de nuevo.", msgLoginOk: "Sesión iniciada. Bienvenido a su bóveda.",
             msgSignupErr: "Complete su nombre y un correo válido y defina su contraseña abajo.", msgPassMismatch: "Las dos contraseñas no coinciden. Escriba la misma contraseña en ambos campos.", msgPassWeak: "Esa contraseña es demasiado débil. Use 12+ caracteres mezclando mayúsculas y minúsculas, un número y un símbolo.", msgSignupOk: "Cuenta creada. Bienvenido a su bóveda.",
-            msgLocked: "Inicie sesión o cree una cuenta para abrir su bóveda de documentos.", downloadDemo: "Descargando su traducción + certificado firmado.", vaultAdded: "Agregado a la lista de su bóveda.", signedOut: "Sesión cerrada.", apiNetworkErr: "No pudimos contactar el servidor. Verifique su conexión e inténtelo de nuevo — no se cobró nada.", apiEmailExists: "Este correo ya está registrado. Intente iniciar sesión.", apiOrderErr: "No pudimos crear su pedido en el servidor. No se cobró nada — inténtelo de nuevo.", apiUploadErr: "La carga del documento falló. Verifique su conexión e inténtelo de nuevo.", welcomePrefix: "Conectado como",
+            msgLocked: "Inicie sesión o cree una cuenta para abrir su bóveda de documentos.", downloadDemo: "Descargando su traducción + certificado firmado.", signedOut: "Sesión cerrada.", apiNetworkErr: "No pudimos contactar el servidor. Verifique su conexión e inténtelo de nuevo — no se cobró nada.", apiEmailExists: "Este correo ya está registrado. Intente iniciar sesión.", apiOrderErr: "No pudimos crear su pedido en el servidor. No se cobró nada — inténtelo de nuevo.", apiUploadErr: "La carga del documento falló. Verifique su conexión e inténtelo de nuevo.", welcomePrefix: "Conectado como",
             heroTitle: "Traducción certificada de documentos en portugués, español e inglés, <em>a tiempo para su plazo</em>",
             heroLede: "Especialistas en traducciones para USCIS: del portugués brasileño y del español al inglés — y también del inglés al portugués y al español. Certificados, antecedentes penales, recibos de sueldo, extractos de FGTS, declaraciones de impuestos y expedientes completos para procesos de inmigración — traducidos, revisados y firmados por un traductor humano. El precio y la fecha de entrega los conoce antes de pagar; la traducción comienza en cuanto se confirma el pago.",
             heroCta1: "Cotización instantánea",
@@ -3224,30 +3210,10 @@
         document.getElementById("signOutBtn").addEventListener("click", doSignOut);
         var signOut2 = document.getElementById("signOutBtn2");
         if (signOut2) signOut2.addEventListener("click", doSignOut);
-        var vaultDrop = document.getElementById("vaultDrop");
-        var vaultInput = document.getElementById("vaultFileInput");
-        vaultDrop.addEventListener("click", function () { vaultInput.click(); });
-        vaultDrop.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); vaultInput.click(); } });
-        ["dragenter", "dragover"].forEach(function (ev) { vaultDrop.addEventListener(ev, function (e) { e.preventDefault(); vaultDrop.classList.add("drag"); }); });
-        ["dragleave", "drop"].forEach(function (ev) { vaultDrop.addEventListener(ev, function (e) { e.preventDefault(); vaultDrop.classList.remove("drag"); }); });
-        vaultDrop.addEventListener("drop", function (e) { addVaultFiles(e.dataTransfer.files); });
-        vaultInput.addEventListener("change", function () { addVaultFiles(vaultInput.files); vaultInput.value = ""; });
         function refreshVaultEmpty() {
           var empty = document.getElementById("vaultEmpty");
           var list = document.getElementById("vaultList");
           if (empty && list) empty.style.display = list.children.length ? "none" : "";
-        }
-        function addVaultFiles(listObj) {
-          var arr = Array.prototype.slice.call(listObj);
-          if (!arr.length) return;
-          if (!demoLoggedIn || !currentUser) { showToast(t("msgLocked")); return; }
-          var jobs = arr.map(function (f) { return uploadFile(f, null); });
-          Promise.all(jobs).then(function () {
-            showToast(t("vaultAdded"));
-            return loadMyData();
-          }).catch(function (err) {
-            showToast(apiErrorText(err, "apiUploadErr"));
-          });
         }
         ["langPt", "langEn", "langEs"].forEach(function (id) {
           var b = document.getElementById(id);
